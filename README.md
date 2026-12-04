@@ -1,4 +1,11 @@
-# Nepali Shradhanjali Cards — 5 original designs
+# Nepali Shradhanjali Cards - 5 original designs
+
+
+## Live demo
+
+- Gallery: https://rkobroo.github.io/shradhanjali-cards/
+- Editor: https://rkobroo.github.io/shradhanjali-cards/editor.html
+
 
 Free, original memorial-card designs inspired by the classic layout.
 All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
