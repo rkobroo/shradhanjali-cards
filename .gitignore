@@ -1,0 +1,8 @@
+﻿*.log
+_uploaded.json
+_test.html
+hosted-url.txt
+original-thumb.jpg
+serve.js
+host.js
+node_modules/

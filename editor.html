@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit card — श्रद्धाञ्जली</title>
+<style>
+  :root {
+    --bg: #0f1115; --bg2: #151821; --panel: #1b1f2a; --line: #2a3040;
+    --gold: #c9a24a; --gold2: #e8c873; --text: #ece7db; --muted: #9aa0ab;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 50% -10%, rgba(201,162,74,.12), transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg2));
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(12px);
+    background: rgba(15,17,21,.75);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { width: min(1280px, 94vw); margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold), #8a6a2a); color: #14110a; font-weight: 700; font-size: 18px; }
+  .brand b { font-family: Georgia, 'Nirmala UI', serif; font-size: 18px; letter-spacing: .4px; font-weight: 600; }
+  .brand small { display: block; font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .back { font-size: 14px; color: var(--muted); }
+  .back:hover { color: var(--gold2); }
+
+  .editor { width: min(1280px, 94vw); margin: 26px auto 70px; display: grid; grid-template-columns: 390px 1fr; gap: 30px; align-items: start; }
+  @media (max-width: 920px) { .editor { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: sticky; top: 84px; }
+  @media (max-width: 920px) { .panel { position: static; } }
+  .panel h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .panel .sub { margin: 0 0 18px; font-size: 12px; color: var(--muted); }
+
+  .group { margin-bottom: 18px; }
+  .group > label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+
+  .themes { display: flex; flex-direction: column; gap: 8px; }
+  .theme {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: #12151d; color: var(--text); cursor: pointer; font: inherit; font-size: 13px;
+    transition: .18s;
+  }
+  .theme:hover { border-color: rgba(232,200,115,.45); }
+  .theme.active { border-color: var(--gold); background: rgba(201,162,74,.09); }
+  .swatch { width: 26px; height: 34px; border-radius: 5px; border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
+
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field textarea {
+    width: 100%; background: #12151d; border: 1px solid var(--line); border-radius: 9px;
+    color: var(--text); padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--gold); }
+  .field textarea { min-height: 74px; resize: vertical; line-height: 1.5; }
+
+  .photo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .photo-row input[type=file] { font-size: 12px; color: var(--muted); max-width: 100%; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: #12151d; color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: .18s;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn.primary { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #17130a; border: 0; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .btn-row .full { grid-column: 1 / -1; }
+
+  .stage-wrap { display: flex; flex-direction: column; align-items: center; }
+  .stage {
+    position: relative; width: min(560px, 100%); aspect-ratio: 1500 / 2100;
+    border-radius: 12px; overflow: hidden; background: #0c0e12;
+    box-shadow: 0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(232,200,115,.15);
+  }
+  .stage iframe { position: absolute; top: 0; left: 0; width: 1500px; height: 2100px; border: 0; transform-origin: top left; }
+  .hint { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .hint b { color: var(--gold2); font-weight: 600; }
+  .badge { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark">ॐ</div>
+      <div><b>श्रद्धाञ्जली</b><small>Card editor</small></div>
+    </div>
+    <a class="back" href="index.html">← Back to gallery</a>
+  </div>
+</header>
+
+<main class="editor">
+  <aside class="panel">
+    <h2>Customize your card</h2>
+    <p class="sub">Edit the fields, or click any text directly on the card.</p>
+
+    <div class="group">
+      <label>Design</label>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="group">
+      <label>Text</label>
+      <div class="field"><label for="in-title">Title</label><input id="in-title" value="श्रद्धाञ्जली"></div>
+      <div class="field"><label for="in-prefix">Prefix</label><input id="in-prefix" value="स्वर्गीय"></div>
+      <div class="field"><label for="in-name">Name</label><input id="in-name" value="श्री ................"></div>
+      <div class="field"><label for="in-dates">Dates</label><input id="in-dates" value="(वि.सं. १९८० – २०८१)"></div>
+      <div class="field"><label for="in-msg1">Message 1</label><textarea id="in-msg1">भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।</textarea></div>
+      <div class="field"><label for="in-msg2">Message 2</label><textarea id="in-msg2">उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।</textarea></div>
+      <div class="field"><label for="in-om">Blessing</label><input id="in-om" value="ॐ शान्ति"></div>
+      <div class="field"><label for="in-family">Family line</label><input id="in-family" value="शोकाकुल परिवार"></div>
+    </div>
+
+    <div class="group">
+      <label>Photo</label>
+      <div class="photo-row">
+        <input type="file" id="photoInput" accept="image/*">
+        <button class="btn" id="removePhoto" type="button">Remove</button>
+      </div>
+    </div>
+
+    <div class="group" style="margin-bottom:0">
+      <div class="btn-row">
+        <button class="btn primary full" id="downloadPng" type="button">Download PNG</button>
+        <button class="btn primary full" id="downloadPdf" type="button">Download PDF</button>
+        <button class="btn full" id="reset" type="button">Reset text</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <iframe id="frame" src="nepali-1-classic.html" title="Card preview"></iframe>
+    </div>
+    <p class="hint">Tip: <b>click any text on the card</b> to edit it directly.</p>
+    <span class="badge">Export: 1500 × 2100 px · PNG &amp; PDF</span>
+  </section>
+</main>
+
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+  const themes = [
+    { id: "nepali-1-classic", name: "Cream & Gold",      bg: "#fdf8ee", gold: "#c19a45" },
+    { id: "nepali-2-maroon",  name: "Ivory & Maroon",    bg: "#fdf9f4", gold: "#b08d57" },
+    { id: "nepali-3-teal",    name: "White & Teal",      bg: "#ffffff", gold: "#2a8f8a" },
+    { id: "nepali-4-navy",    name: "Navy & Gold",       bg: "#122744", gold: "#c9a24a" },
+    { id: "nepali-5-blush",   name: "Blush & Rose Gold", bg: "#fdf7f5", gold: "#c98a8a" }
+  ];
+
+  const params = new URLSearchParams(location.search);
+  const startTheme = themes.some(t => t.id === params.get("theme")) ? params.get("theme") : themes[0].id;
+
+  const state = {
+    theme: startTheme,
+    title: "श्रद्धाञ्जली",
+    prefix: "स्वर्गीय",
+    name: "श्री ................",
+    dates: "(वि.सं. १९८० – २०८१)",
+    msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।",
+    msg2: "उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।",
+    om: "ॐ शान्ति",
+    family: "शोकाकुल परिवार",
+    photo: null
+  };
+
+  const frame = document.getElementById("frame");
+  const stage = document.getElementById("stage");
+  let defaultPhotoHTML = "";
+
+  function getEl(doc, key) {
+    if (!doc) return null;
+    if (key === "title") return doc.querySelector("h1");
+    if (key === "msg1") return doc.querySelectorAll(".msg")[0];
+    if (key === "msg2") return doc.querySelectorAll(".msg")[1];
+    return doc.querySelector("." + key);
+  }
+
+  function scaleFrame() {
+    const s = stage.clientWidth / 1500;
+    frame.style.transform = "scale(" + s + ")";
+  }
+
+  function applyState(doc) {
+    if (!doc) return;
+    ["title", "prefix", "name", "dates", "om", "family", "msg1", "msg2"].forEach(k => {
+      const el = getEl(doc, k);
+      if (el) el.textContent = state[k];
+    });
+    const photo = doc.querySelector(".photo");
+    if (photo) {
+      photo.innerHTML = state.photo
+        ? '<img src="' + state.photo + '" alt="photo" style="width:100%;height:100%;object-fit:cover;display:block">'
+        : defaultPhotoHTML;
+    }
+  }
+
+  function bindEditable(doc) {
+    if (!doc) return;
+    ["title", "prefix", "name", "dates", "om", "family", "msg1", "msg2"].forEach(k => {
+      const el = getEl(doc, k);
+      if (!el) return;
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "false");
+      el.addEventListener("input", () => {
+        state[k] = el.innerText;
+        const inp = document.getElementById("in-" + k);
+        if (inp) inp.value = el.innerText;
+      });
+    });
+    const style = doc.createElement("style");
+    style.textContent = `
+      [contenteditable]:hover { outline: 2px dashed rgba(201,162,74,.55); outline-offset: 6px; cursor: text; }
+      [contenteditable]:focus { outline: 2px solid #c9a24a; outline-offset: 6px; }
+    `;
+    doc.head.appendChild(style);
+  }
+
+  frame.addEventListener("load", () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    scaleFrame();
+    const photo = doc.querySelector(".photo");
+    defaultPhotoHTML = photo ? photo.innerHTML : "";
+    applyState(doc);
+    bindEditable(doc);
+  });
+
+  window.addEventListener("resize", scaleFrame);
+
+  // theme buttons
+  const themesEl = document.getElementById("themes");
+  themes.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "theme" + (t.id === state.theme ? " active" : "");
+    b.dataset.id = t.id;
+    b.innerHTML = '<span class="swatch" style="background:linear-gradient(160deg,' + t.bg + ',' + t.gold + ')"></span><span>' + t.name + '</span>';
+    b.addEventListener("click", () => {
+      state.theme = t.id;
+      document.querySelectorAll(".theme").forEach(x => x.classList.toggle("active", x.dataset.id === t.id));
+      frame.src = t.id + ".html";
+    });
+    themesEl.appendChild(b);
+  });
+
+  // text inputs
+  ["title", "prefix", "name", "dates", "msg1", "msg2", "om", "family"].forEach(k => {
+    const inp = document.getElementById("in-" + k);
+    inp.value = state[k];
+    inp.addEventListener("input", () => {
+      state[k] = inp.value;
+      const el = getEl(frame.contentDocument, k);
+      if (el) el.textContent = inp.value;
+    });
+  });
+
+  // photo
+  document.getElementById("photoInput").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      state.photo = r.result;
+      const doc = frame.contentDocument;
+      const photo = doc && doc.querySelector(".photo");
+      if (photo) photo.innerHTML = '<img src="' + state.photo + '" alt="photo" style="width:100%;height:100%;object-fit:cover;display:block">';
+    };
+    r.readAsDataURL(f);
+  });
+
+  document.getElementById("removePhoto").addEventListener("click", () => {
+    state.photo = null;
+    document.getElementById("photoInput").value = "";
+    const doc = frame.contentDocument;
+    const photo = doc && doc.querySelector(".photo");
+    if (photo) photo.innerHTML = defaultPhotoHTML;
+  });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    Object.assign(state, {
+      title: "श्रद्धाञ्जली",
+      prefix: "स्वर्गीय",
+      name: "श्री ................",
+      dates: "(वि.सं. १९८० – २०८१)",
+      msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।",
+      msg2: "उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।",
+      om: "ॐ शान्ति",
+      family: "शोकाकुल परिवार",
+      photo: null
+    });
+    ["title", "prefix", "name", "dates", "msg1", "msg2", "om", "family"].forEach(k => {
+      document.getElementById("in-" + k).value = state[k];
+    });
+    applyState(frame.contentDocument);
+  });
+
+  async function renderCanvas() {
+    const doc = frame.contentDocument;
+    const card = doc.querySelector(".card");
+    const tex = doc.querySelector(".texture");
+    const prev = tex ? tex.style.display : "";
+    if (tex) tex.style.display = "none";
+    const sel = doc.getSelection && doc.getSelection();
+    if (sel) sel.removeAllRanges();
+    const canvas = await html2canvas(card, {
+      width: 1500, height: 2100, scale: 1,
+      backgroundColor: null, useCORS: true, logging: false
+    });
+    if (tex) tex.style.display = prev;
+    return canvas;
+  }
+
+  async function withButton(btn, label, fn) {
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = label;
+    try { await fn(); }
+    catch (err) { alert("Export failed: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = old; }
+  }
+
+  document.getElementById("downloadPng").addEventListener("click", function () {
+    withButton(this, "Rendering…", async () => {
+      const canvas = await renderCanvas();
+      const a = document.createElement("a");
+      a.download = "shradhanjali-card.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+  });
+
+  document.getElementById("downloadPdf").addEventListener("click", function () {
+    withButton(this, "Rendering…", async () => {
+      const canvas = await renderCanvas();
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "portrait", unit: "px", format: [1500, 2100], hotfixes: ["px_scaling"] });
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 1500, 2100);
+      const blob = pdf.output("blob");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "shradhanjali-card.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    });
+  });
+
+  // initial theme from URL
+  if (state.theme !== themes[0].id) frame.src = state.theme + ".html";
+</script>
+</body>
+</html>
