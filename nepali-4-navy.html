@@ -51,9 +51,26 @@ body { width: 1500px; height: 2100px; overflow: hidden; }
   display: flex; flex-direction: column; align-items: center;
   padding: 168px 150px 150px; text-align: center;
 }
-.photo-wrap { position: relative; width: 430px; height: 470px; margin-bottom: 34px; }
+.photo-wrap { position: relative; width: 1100px; height: 470px; margin-bottom: 26px; }
+.life-date {
+  position: absolute; top: 200px; transform: translateY(-50%);
+  width: 330px; font-size: 29px; line-height: 1.45; letter-spacing: .3px;
+  color: #f3ecd9; text-shadow: none;
+}
+.life-date .lbl {
+  display: block; font-size: 23px; letter-spacing: 4px; margin-bottom: 9px;
+  color: #c9a24a; font-weight: 700;
+}
+.life-date .val { display: block; font-weight: 600; font-size: 29px; }
+.life-date .bar {
+  display: block; width: 64px; height: 2px; margin-top: 12px;
+  background: linear-gradient(90deg, transparent, #c9a24a, transparent);
+}
+.life-date.dob { left: 0; text-align: right; }
+.life-date.dob .bar { margin-left: auto; }
+.life-date.dod { right: 0; text-align: left; }
 .photo {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  position: absolute; left: 0; right: 0; margin: 0 auto; top: 0;
   width: 330px; height: 410px; overflow: hidden;
   border: 9px double #c9a24a;
   box-shadow: 0 0 0 2px #e8c873, 0 10px 28px rgba(0,0,0,0.35);
@@ -63,21 +80,30 @@ body { width: 1500px; height: 2100px; overflow: hidden; }
 .photo.circle { width: 380px; height: 380px; border-radius: 50%; }
 .photo.rect { border-radius: 10px; width: 360px; height: 400px; }
 .photo svg { width: 100%; height: 100%; display: block; }
+.ph { position: absolute; inset: 0; overflow: hidden; }
+.ph-head {
+  position: absolute; left: 0; right: 0; margin: 0 auto; top: 24%;
+  width: 34%; height: 26%; border-radius: 50%;
+}
+.ph-body {
+  position: absolute; left: 0; right: 0; margin: 0 auto; bottom: -8%;
+  width: 78%; height: 58%; border-radius: 50% 50% 0 0 / 58% 58% 0 0;
+}
 .garland { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); width: 520px; height: 150px; }
 .garland-svg { width: 100%; height: 100%; }
 
 h1 {
   margin: 0; font-family: 'Nirmala UI', 'Mangal', serif; font-weight: 700;
-  font-size: 112px; line-height: 1.05; color: #e8c873; letter-spacing: 2px;
+  font-size: 116px; line-height: 1.05; color: #f2d78f; letter-spacing: 3px;
+  text-shadow: 0 3px 14px rgba(0,0,0,.5);
 }
-.prefix { margin-top: 20px; font-size: 42px; letter-spacing: 3px; color: #e8c873; opacity: 0.95; }
+.prefix { margin-top: 22px; font-size: 42px; letter-spacing: 4px; color: #f2d78f; opacity: 0.95; }
 .name { margin-top: 6px; font-size: 66px; font-weight: 700; color: #f3ecd9; letter-spacing: 1px; }
-.dates { margin-top: 8px; font-size: 40px; letter-spacing: 1px; color: #f3ecd9; opacity: 0.85; }
-.rule { display: flex; align-items: center; gap: 16px; margin: 26px 0 22px; width: 620px; }
+.rule { display: flex; align-items: center; gap: 16px; margin: 28px 0 24px; width: 620px; }
 .rule:before, .rule:after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #c9a24a, transparent); }
 .rule .diamond { width: 14px; height: 14px; background: #c9a24a; transform: rotate(45deg); }
-.msg { margin: 0 0 18px; font-size: 40px; line-height: 1.75; max-width: 1000px; color: #f3ecd9; }
-.om { margin-top: 10px; font-size: 66px; color: #e8c873; letter-spacing: 4px; font-weight: 700; }
+.msg { margin: 0 0 20px; font-size: 38px; line-height: 1.85; max-width: 1020px; color: #f3ecd9; text-wrap: pretty; }
+.om { margin-top: 10px; font-size: 66px; color: #f2d78f; letter-spacing: 4px; font-weight: 700; }
 .family { margin-top: 6px; font-size: 36px; letter-spacing: 2px; color: #f3ecd9; opacity: 0.85; }
 </style>
 </head>
@@ -222,15 +248,13 @@ h1 {
   </svg></div>
     <div class="content">
       <div class="photo-wrap">
-        <div class="photo rect"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
-    <rect width="200" height="200" fill="#2c3a4c"/>
-    <circle cx="100" cy="74" r="34" fill="#3a4a5e"/>
-    <path d="M30 200 C30 140 65 118 100 118 C135 118 170 140 170 200 Z" fill="#3a4a5e"/>
-  </svg></div>
+        <div class="life-date dob"><span class="lbl">जन्म मिति</span><span class="val">वि.सं. १९८० साउन १५</span><span class="bar"></span></div>
+        <div class="photo rect"><div class="ph" style="background:#22324a"><span class="ph-head" style="background:#3a4a5e"></span><span class="ph-body" style="background:#3a4a5e"></span></div></div>
+        <div class="life-date dod"><span class="lbl">मृत्यु मिति</span><span class="val">वि.सं. २०८१ असोज ३</span><span class="bar"></span></div>
         <div class="garland">
   <svg class="garland-svg" viewBox="0 0 370 110">
     <defs>
-      <linearGradient id="gg4" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="pg4" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#f0d9a0"/>
         <stop offset="1" stop-color="#c9a24a"/>
       </linearGradient>
@@ -246,10 +270,9 @@ h1 {
       <h1>श्रद्धाञ्जली</h1>
       <div class="prefix">स्वर्गीय</div>
       <div class="name">श्री ................</div>
-      <div class="dates">(वि.सं. १९८० – २०८१)</div>
       <div class="rule"><span class="diamond"></span></div>
-      <p class="msg">भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।</p>
-      <p class="msg">उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।</p>
+      <p class="msg">उहाँको असामयिक निधनको खबरले हामी सबै स्तब्ध छौं। उहाँप्रति गहिरो श्रद्धा र सम्मान प्रकट गर्दै हामी यो शोक सन्देश व्यक्त गर्दछौं।</p>
+      <p class="msg">उहाँको योगदान, त्याग र यादहरू सधैं स्मरणीय रहनेछन्। ईश्वरले उहाँको आत्मालाई चिरशान्ति दिई शोकाकुल परिवारलाई धैर्य प्रदान गरून्।</p>
       <div class="om">ॐ शान्ति</div>
       <div class="family">शोकाकुल परिवार</div>
     </div>

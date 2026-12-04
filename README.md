@@ -29,16 +29,19 @@ All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
 ## How to edit
 1. Open the `.html` file in Notepad or VS Code.
 2. Change these lines:
-   - `<div class="name">श्री ................</div>`
-   - `<div class="dates">(वि.सं. १९८० – २०८१)</div>`
-   - the two `<p class="msg">...</p>` paragraphs
+   - `<div class="name">श्री ................</div>` — the person's name
+   - the `<span class="val">...</span>` inside `.life-date.dob` — date of birth (left of the photo)
+   - the `<span class="val">...</span>` inside `.life-date.dod` — date of death (right of the photo)
+   - the two `<p class="msg">...</p>` paragraphs — each design already has its own different message
    - `<div class="family">शोकाकुल परिवार</div>`
-3. **Add a photo:** inside `<div class="photo ...">`, replace the silhouette `<svg>...</svg>` with:
+3. **Add a photo:** inside `<div class="photo ...">`, replace the placeholder `<div class="ph">...</div>` with:
    ```html
    <img src="photo.jpg" style="width:100%;height:100%;object-fit:cover">
    ```
    Put `photo.jpg` in this same folder.
 4. Run `render.ps1` (right-click → Run with PowerShell) to regenerate the PNG and PDF.
+
+Or use the online editor — no file editing needed: https://rkobroo.github.io/shradhanjali-cards/editor.html
 
 ## Nepali phrases used
 - **श्रद्धाञ्जली** — tribute / homage

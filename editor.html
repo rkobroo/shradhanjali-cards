@@ -120,7 +120,8 @@
       <div class="field"><label for="in-title">Title</label><input id="in-title" value="श्रद्धाञ्जली"></div>
       <div class="field"><label for="in-prefix">Prefix</label><input id="in-prefix" value="स्वर्गीय"></div>
       <div class="field"><label for="in-name">Name</label><input id="in-name" value="श्री ................"></div>
-      <div class="field"><label for="in-dates">Dates</label><input id="in-dates" value="(वि.सं. १९८० – २०८१)"></div>
+      <div class="field"><label for="in-dob">Date of birth (left)</label><input id="in-dob" value="वि.सं. १९८० साउन १५"></div>
+      <div class="field"><label for="in-dod">Date of death (right)</label><input id="in-dod" value="वि.सं. २०८१ असोज ३"></div>
       <div class="field"><label for="in-msg1">Message 1</label><textarea id="in-msg1">भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।</textarea></div>
       <div class="field"><label for="in-msg2">Message 2</label><textarea id="in-msg2">उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।</textarea></div>
       <div class="field"><label for="in-om">Blessing</label><input id="in-om" value="ॐ शान्ति"></div>
@@ -157,11 +158,21 @@
 <script src="jspdf.umd.min.js"></script>
 <script>
   const themes = [
-    { id: "nepali-1-classic", name: "Cream & Gold",      bg: "#fdf8ee", gold: "#c19a45" },
-    { id: "nepali-2-maroon",  name: "Ivory & Maroon",    bg: "#fdf9f4", gold: "#b08d57" },
-    { id: "nepali-3-teal",    name: "White & Teal",      bg: "#ffffff", gold: "#2a8f8a" },
-    { id: "nepali-4-navy",    name: "Navy & Gold",       bg: "#122744", gold: "#c9a24a" },
-    { id: "nepali-5-blush",   name: "Blush & Rose Gold", bg: "#fdf7f5", gold: "#c98a8a" }
+    { id: "nepali-1-classic", name: "Cream & Gold",      bg: "#fdf8ee", gold: "#c19a45",
+      msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति प्रदान गरून् र शोकाकुल परिवारलाई यो गहिरो दुःख सहन गर्ने धैर्य र शक्ति दिनुहोस्। उहाँको असामयिक निधनले हाम्रो हृदयमा निको नहुने घाउ लागेको छ।",
+      msg2: "उहाँको मायालु व्यवहार, निस्वार्थ योगदान र मिठो सम्झना सधैं हाम्रा हृदयमा जीवित रहनेछ। उहाँको आत्माले सद्गति प्राप्त गरून् भनी ईश्वरसँग प्रार्थना गर्दछौं।" },
+    { id: "nepali-2-maroon",  name: "Ivory & Maroon",    bg: "#fdf9f4", gold: "#b08d57",
+      msg1: "आज हामी एक अमूल्य जीवनको बिदाइमा जम्मा भएका छौं। उहाँको निधनले परिवार र आफन्तजनमा अपूरणीय क्षति पुगेको छ, जसको पूर्ति कहिल्यै हुन सक्दैन।",
+      msg2: "उहाँले देखाउनुभएको स्नेह, संस्कार र असल मार्गदर्शनले हामीलाई सधैं बाटो देखाइरहनेछ। भगवानले उहाँको आत्मालाई शान्ति र परिवारलाई संयम प्रदान गरून्।" },
+    { id: "nepali-3-teal",    name: "White & Teal",      bg: "#ffffff", gold: "#2a8f8a",
+      msg1: "उहाँको जीवन संघर्ष, इमानदारी र मायाले भरिएको थियो। उहाँको जानुले हामी सबैलाई शोकमग्न बनाएको छ र शब्दहरूले यो पीडा व्यक्त गर्न सक्दैनन्।",
+      msg2: "उहाँका असल कर्म र सम्झनाहरू सधैं हाम्रो साथमा रहनेछन्। उहाँको आत्माले परम शान्ति पाऊन् भनी हार्दिक प्रार्थना गर्दछौं।" },
+    { id: "nepali-4-navy",    name: "Navy & Gold",       bg: "#122744", gold: "#c9a24a",
+      msg1: "उहाँको असामयिक निधनको खबरले हामी सबै स्तब्ध छौं। उहाँप्रति गहिरो श्रद्धा र सम्मान प्रकट गर्दै हामी यो शोक सन्देश व्यक्त गर्दछौं।",
+      msg2: "उहाँको योगदान, त्याग र यादहरू सधैं स्मरणीय रहनेछन्। ईश्वरले उहाँको आत्मालाई चिरशान्ति दिई शोकाकुल परिवारलाई धैर्य प्रदान गरून्।" },
+    { id: "nepali-5-blush",   name: "Blush & Rose Gold", bg: "#fdf7f5", gold: "#c98a8a",
+      msg1: "एक मायालु हृदय आज हामीबाट टाढा भयो। उहाँको मुस्कान, माया र अपनत्वले भरिएका क्षणहरू सधैं हाम्रा मनमा ताजा रहनेछन्।",
+      msg2: "उहाँको आत्माको चिरशान्तिको कामना गर्दै, शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति मिलोस् भनी भगवानसँग प्रार्थना गर्दछौं।" }
   ];
 
   const params = new URLSearchParams(location.search);
@@ -172,23 +183,33 @@
     title: "श्रद्धाञ्जली",
     prefix: "स्वर्गीय",
     name: "श्री ................",
-    dates: "(वि.सं. १९८० – २०८१)",
-    msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।",
-    msg2: "उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।",
+    dob: "वि.सं. १९८० साउन १५",
+    dod: "वि.सं. २०८१ असोज ३",
+    msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति प्रदान गरून् र शोकाकुल परिवारलाई यो गहिरो दुःख सहन गर्ने धैर्य र शक्ति दिनुहोस्। उहाँको असामयिक निधनले हाम्रो हृदयमा निको नहुने घाउ लागेको छ।",
+    msg2: "उहाँको मायालु व्यवहार, निस्वार्थ योगदान र मिठो सम्झना सधैं हाम्रा हृदयमा जीवित रहनेछ। उहाँको आत्माले सद्गति प्राप्त गरून् भनी ईश्वरसँग प्रार्थना गर्दछौं।",
     om: "ॐ शान्ति",
     family: "शोकाकुल परिवार",
-    photo: null
+    photo: null,
+    msgEdited: false
   };
 
   const frame = document.getElementById("frame");
   const stage = document.getElementById("stage");
   let defaultPhotoHTML = "";
 
+  const startThemeObj = themes.find(t => t.id === startTheme);
+  if (startThemeObj) {
+    state.msg1 = startThemeObj.msg1;
+    state.msg2 = startThemeObj.msg2;
+  }
+
   function getEl(doc, key) {
     if (!doc) return null;
     if (key === "title") return doc.querySelector("h1");
     if (key === "msg1") return doc.querySelectorAll(".msg")[0];
     if (key === "msg2") return doc.querySelectorAll(".msg")[1];
+    if (key === "dob") return doc.querySelector(".life-date.dob .val");
+    if (key === "dod") return doc.querySelector(".life-date.dod .val");
     return doc.querySelector("." + key);
   }
 
@@ -199,7 +220,7 @@
 
   function applyState(doc) {
     if (!doc) return;
-    ["title", "prefix", "name", "dates", "om", "family", "msg1", "msg2"].forEach(k => {
+    ["title", "prefix", "name", "dob", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
       const el = getEl(doc, k);
       if (el) el.textContent = state[k];
     });
@@ -213,13 +234,14 @@
 
   function bindEditable(doc) {
     if (!doc) return;
-    ["title", "prefix", "name", "dates", "om", "family", "msg1", "msg2"].forEach(k => {
+    ["title", "prefix", "name", "dob", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
       const el = getEl(doc, k);
       if (!el) return;
       el.setAttribute("contenteditable", "true");
       el.setAttribute("spellcheck", "false");
       el.addEventListener("input", () => {
         state[k] = el.innerText;
+        if (k === "msg1" || k === "msg2") state.msgEdited = true;
         const inp = document.getElementById("in-" + k);
         if (inp) inp.value = el.innerText;
       });
@@ -255,17 +277,24 @@
     b.addEventListener("click", () => {
       state.theme = t.id;
       document.querySelectorAll(".theme").forEach(x => x.classList.toggle("active", x.dataset.id === t.id));
+      if (!state.msgEdited) {
+        state.msg1 = t.msg1;
+        state.msg2 = t.msg2;
+        document.getElementById("in-msg1").value = t.msg1;
+        document.getElementById("in-msg2").value = t.msg2;
+      }
       frame.src = t.id + ".html";
     });
     themesEl.appendChild(b);
   });
 
   // text inputs
-  ["title", "prefix", "name", "dates", "msg1", "msg2", "om", "family"].forEach(k => {
+  ["title", "prefix", "name", "dob", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
     const inp = document.getElementById("in-" + k);
     inp.value = state[k];
     inp.addEventListener("input", () => {
       state[k] = inp.value;
+      if (k === "msg1" || k === "msg2") state.msgEdited = true;
       const el = getEl(frame.contentDocument, k);
       if (el) el.textContent = inp.value;
     });
@@ -298,18 +327,48 @@
       title: "श्रद्धाञ्जली",
       prefix: "स्वर्गीय",
       name: "श्री ................",
-      dates: "(वि.सं. १९८० – २०८१)",
-      msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।",
-      msg2: "उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।",
+      dob: "वि.सं. १९८० साउन १५",
+      dod: "वि.सं. २०८१ असोज ३",
+      msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति प्रदान गरून् र शोकाकुल परिवारलाई यो गहिरो दुःख सहन गर्ने धैर्य र शक्ति दिनुहोस्। उहाँको असामयिक निधनले हाम्रो हृदयमा निको नहुने घाउ लागेको छ।",
+      msg2: "उहाँको मायालु व्यवहार, निस्वार्थ योगदान र मिठो सम्झना सधैं हाम्रा हृदयमा जीवित रहनेछ। उहाँको आत्माले सद्गति प्राप्त गरून् भनी ईश्वरसँग प्रार्थना गर्दछौं।",
       om: "ॐ शान्ति",
       family: "शोकाकुल परिवार",
-      photo: null
+      photo: null,
+      msgEdited: false
     });
-    ["title", "prefix", "name", "dates", "msg1", "msg2", "om", "family"].forEach(k => {
+    ["title", "prefix", "name", "dob", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
       document.getElementById("in-" + k).value = state[k];
     });
     applyState(frame.contentDocument);
   });
+
+  function swapSvgs(doc) {
+    const list = [];
+    doc.querySelectorAll(".card svg").forEach((svg) => {
+      if (svg.style.display === "none") return;
+      const w = svg.clientWidth || svg.offsetWidth || 0;
+      const h = svg.clientHeight || svg.offsetHeight || 0;
+      if (!w || !h) return;
+      const clone = svg.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", w);
+      clone.setAttribute("height", h);
+      const xml = new XMLSerializer().serializeToString(clone);
+      const img = doc.createElement("img");
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+      img.className = svg.getAttribute("class") || "";
+      img.style.width = w + "px";
+      img.style.height = h + "px";
+      img.style.display = "block";
+      const extra = svg.getAttribute("style");
+      if (extra) img.style.cssText += ";" + extra;
+      svg.parentNode.replaceChild(img, svg);
+      list.push([img, svg]);
+    });
+    return () => list.forEach(([img, svg]) => {
+      if (img.parentNode) img.parentNode.replaceChild(svg, img);
+    });
+  }
 
   async function renderCanvas() {
     const doc = frame.contentDocument;
@@ -319,11 +378,17 @@
     if (tex) tex.style.display = "none";
     const sel = doc.getSelection && doc.getSelection();
     if (sel) sel.removeAllRanges();
-    const canvas = await html2canvas(card, {
-      width: 1500, height: 2100, scale: 1,
-      backgroundColor: null, useCORS: true, logging: false
-    });
-    if (tex) tex.style.display = prev;
+    const restore = swapSvgs(doc);
+    let canvas;
+    try {
+      canvas = await html2canvas(card, {
+        width: 1500, height: 2100, scale: 1,
+        backgroundColor: null, useCORS: true, logging: false
+      });
+    } finally {
+      restore();
+      if (tex) tex.style.display = prev;
+    }
     return canvas;
   }
 
