@@ -7,6 +7,8 @@
 - Editor (memorial cards): https://rkobroo.github.io/shradhanjali-cards/editor.html
 - Gallery (प्रशंसा पत्र certificates): https://rkobroo.github.io/shradhanjali-cards/certificates.html
 - Editor (certificates): https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html
+- Gallery (प्रमाण पत्र certificates): https://rkobroo.github.io/shradhanjali-cards/pramaan.html
+- Editor (प्रमाण पत्र): https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html?set=pramaan
 
 
 Free, original memorial-card designs inspired by the classic layout.
@@ -36,6 +38,10 @@ All five share the same layered gold borders, corner filigree and a faint Sarasw
 
 Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, a long detailed citation, wishes, letter number, the B.S. date in the **top-left corner**, three signature blocks, layered ornate gold borders with corner filigree, and a soft low-opacity **Saraswati watermark** — with no school seal.
 
+## प्रमाण पत्र — certificates of achievement / participation
+
+Five more templates in the same five designs, **A4 landscape (297 × 210 mm)**, worded as participation/completion certificates — तालिम (training), खेलकुद (sports), गोष्ठी/कार्यशाला (seminar/workshop), अभियान (campaign), and विज्ञान प्रदर्शनी (science exhibition). Everything else is identical: ornate gold frame, Saraswati watermark, top-left date, three signatures, no seal, and the same tap-to-edit editor via `certificate-editor.html?set=pramaan` (exports named `pramaan-patra.png` / `.pdf`).
+
 ## Canva-style text editing
 
 Both editors let you work directly on the card:
@@ -56,17 +62,24 @@ Tip: on phones the preview moves to the top of the page, and the toolbar stays i
 - `prashansa-*.png` — certificate image (2100×1485, A4 proportion)
 - `prashansa-*.pdf` — true A4 landscape PDF (297 × 210 mm), one page
 - `prashansa-*.html` — editable certificate source
+- `pramaan-*.png` — प्रमाण पत्र image (2100×1485, A4 proportion)
+- `pramaan-*.pdf` — true A4 landscape PDF (297 × 210 mm), one page
+- `pramaan-*.html` — editable प्रमाण पत्र source
 - `generate.js` — rebuilds the 5 card HTML files
 - `generate-certificates.js` — rebuilds the 5 certificate HTML files
+- `generate-pramaan.js` — rebuilds the 5 प्रमाण पत्र HTML files
 - `saraswati.webp` — soft-edged Saraswati watermark used behind the certificates (public-domain Raja Ravi Varma painting)
 - `make-saraswati.js` — regenerates the feathered watermark from `saraswati.jpg`
 - `render.ps1` — re-renders card PNG + PDF after editing
 - `canvas-edit.js` — shared Canva-style move/resize/type toolbar used by both editors
 - `render-certificates.ps1` — re-renders certificate PNG + PDF after editing
+- `render-pramaan.ps1` — re-renders प्रमाण पत्र PNG + PDF after editing
 - `certificates.html` — certificate gallery
+- `pramaan.html` — प्रमाण पत्र gallery
 - `certificate-editor.html` — certificate editor
 - `nepali-shradhanjali-cards.zip` — all 5 memorial cards (PNG + PDF + HTML + generators)
 - `prashansa-patra-certificates.zip` — all 5 certificates (PNG + PDF + HTML + generators)
+- `pramaan-patra-certificates.zip` — all 5 प्रमाण पत्र (PNG + PDF + HTML + generators)
 - `preview.html` — contact sheet of all card designs
 
 ## How to edit

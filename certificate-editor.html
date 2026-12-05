@@ -244,7 +244,7 @@
 <script src="jspdf.umd.min.js"></script>
 <script src="canvas-edit.js"></script>
 <script>
-  const themes = [
+  const PRASHANSA_THEMES = [
     { id: "prashansa-1-gurans", name: "गुराँस — Crimson & Gold", head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
       body: "यस विद्यालयमा लामो समयदेखि इमानदारी, निष्ठा र लगनशीलताका साथ सेवा गर्दै विद्यार्थीहरूको सर्वाङ्गीण विकास, अनुशासन, नैतिक शिक्षा तथा सिकाइ उपलब्धिमा उल्लेखनीय योगदान पुर्‍याउनुभएकोमा यस विद्यालय परिवार हार्दिक आभार व्यक्त गर्दछ। तपाईंले कक्षा कोठामा मात्र नभई पाठ्यक्रम बाहिरका गतिविधि, खेलकुद, सांस्कृतिक कार्यक्रम र सामुदायिक सेवामा समेत सक्रिय सहभागिता जनाउनुभयो। तपाईंको मेहनत, समर्पण, धैर्य र आदर्श कार्यशैली सम्पूर्ण शिक्षक तथा विद्यार्थीहरूका लागि सदैव प्रेरणादायी रहनेछ।",
       wish: "तपाईंको उज्ज्वल भविष्य, सुस्वास्थ्य र निरन्तर प्रगतिको हार्दिक कामना गर्दछौं।" },
@@ -262,6 +262,27 @@
       wish: "तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको हार्दिक कामना गर्दछौं।" }
   ];
 
+  const PRAMAAN_THEMES = [
+    { id: "pramaan-1-gurans", name: "गुराँस — Crimson & Gold", head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
+      body: "यस विद्यालयद्वारा आयोजित शैक्षिक तालिम तथा क्षमता विकास कार्यक्रममा सक्रिय रूपमा सहभागी भई कार्यक्रम सफलतापूर्वक सम्पन्न गर्नुभएकोमा यो प्रमाण पत्र प्रदान गरिएको छ। तालिम अवधिभर देखाउनुभएको लगनशीलता, अनुशासन, सिकाइप्रतिको तत्परता र सहभागितापूर्ण व्यवहार अत्यन्त प्रशंसनीय रहेको छ। विषयवस्तुको गहिरो बुझाइ, समूह कार्यमा सक्रियता र प्रस्तुतिकरण शैलीले सम्पूर्ण सहभागीहरूलाई प्रेरित गरेको छ।",
+      wish: "तपाईंको निरन्तर सिकाइ, उज्ज्वल भविष्य र सफलताको हार्दिक कामना गर्दछौं।" },
+    { id: "pramaan-2-himal", name: "हिमाल — Deep Blue & Snow", head: "#0d3b73", ink: "#22303f", accent: "#0f4c81", accent2: "#c79a3a",
+      body: "विद्यालयको वार्षिक खेलकुद प्रतियोगिता तथा जिल्लास्तरीय खेलकुद कार्यक्रममा सहभागी भई उत्कृष्ट खेलभावना, अनुशासन र टिम वर्क प्रदर्शन गर्नुभएकोमा यो प्रमाण पत्र प्रदान गरिएको छ। प्रतियोगिताभरि देखाउनुभएको साहस, सहनशीलता, निरन्तर अभ्यास र नेतृत्वले विद्यालयको गौरव बढाएको छ। तपाईंको सहभागिताले अन्य विद्यार्थीहरूलाई पनि स्वस्थ प्रतिस्पर्धा र शारीरिक सक्षमतातर्फ प्रेरित गरेको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्य, सुस्वास्थ्य र खेलकुदमा निरन्तर सफलताको कामना गर्दछौं।" },
+    { id: "pramaan-3-pagoda", name: "पगोडा — Heritage Ivory", head: "#8f3418", ink: "#3a2a1e", accent: "#9c3b1e", accent2: "#b8862f",
+      body: "यस विद्यालयमा आयोजित शैक्षिक गोष्ठी तथा कार्यशालामा सहभागी भई विषयवस्तुमा सक्रिय छलफल, प्रस्तुति तथा अनुभव आदानप्रदान गर्नुभएकोमा यो प्रमाण पत्र प्रदान गरिएको छ। तपाईंको जिज्ञासा, विचारशीलता र सहकार्यको भावनाले कार्यक्रमलाई थप प्रभावकारी बनाएको छ। गोष्ठीमा देखाउनुभएको निष्कर्ष र योगदान शैक्षिक क्षेत्रका लागि उपयोगी रहनेछ।",
+      wish: "तपाईंको निरन्तर प्रगति, सुस्वास्थ्य र सुखमय जीवनको कामना गर्दछौं।" },
+    { id: "pramaan-4-lalmohar", name: "लालमोहर — Forest Green & Gold", head: "#1f5136", ink: "#2b2b25", accent: "#1f5136", accent2: "#b8912f",
+      body: "विद्यालयको सरसफाइ, पुस्तकालय संस्कृति तथा पठन वातावरण प्रवर्धन अभियानमा स्वयंसेवकका रूपमा सहभागी भई अभियान सफलतापूर्वक सम्पन्न गर्नुभएकोमा यो प्रमाण पत्र प्रदान गरिएको छ। अभियान अवधिभर देखाउनुभएको जिम्मेवारी, सक्रियता, नेतृत्व र सामूहिक भावनाले विद्यार्थीहरूमा असल बानी र सिकाइप्रतिको लगाव बढाउन महत्त्वपूर्ण भूमिका खेलेको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्य र निरन्तर सेवाभावको कामना गर्दछौं।" },
+    { id: "pramaan-5-modern", name: "आधुनिक — Crimson & Blue", head: "#0b2f6b", ink: "#232a35", accent: "#d81b3f", accent2: "#0b2f6b",
+      body: "विद्यालयको प्रतिनिधित्व गर्दै जिल्लास्तरीय विज्ञान प्रदर्शनी तथा नवप्रवर्तन प्रतियोगितामा सहभागी भई परियोजना सफलतापूर्वक सम्पन्न गरी प्रस्तुत गर्नुभएकोमा यो प्रमाण पत्र प्रदान गरिएको छ। तपाईंको वैज्ञानिक सोच, अनुसन्धानशील स्वभाव, सिर्जनशीलता र समस्या समाधानको क्षमताले सम्पूर्ण विद्यार्थीहरूलाई नवप्रवर्तनतर्फ प्रेरित गरेको छ। तपाईंले प्रस्तुत गर्नुभएको परियोजनाले व्यवहारिक ज्ञान, वातावरण संरक्षण र सामुदायिक उपयोगिताको सन्देश दिएको छ।",
+      wish: "तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको हार्दिक कामना गर्दछौं।" }
+  ];
+
+  const SET = new URLSearchParams(location.search).get("set") === "pramaan" ? "pramaan" : "prashansa";
+  const themes = SET === "pramaan" ? PRAMAAN_THEMES : PRASHANSA_THEMES;
+
   const params = new URLSearchParams(location.search);
   const startTheme = themes.some(t => t.id === params.get("theme")) ? params.get("theme") : themes[0].id;
   const startObj = themes.find(t => t.id === startTheme) || themes[0];
@@ -270,8 +291,8 @@
     theme: startTheme,
     schoolName: "श्री सरस्वती माध्यमिक विद्यालय",
     schoolAddr: "तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८",
-    title: "प्रशंसा पत्र",
-    subtitle: "CERTIFICATE OF APPRECIATION",
+    title: SET === "pramaan" ? "प्रमाण पत्र" : "प्रशंसा पत्र",
+    subtitle: SET === "pramaan" ? "CERTIFICATE OF ACHIEVEMENT" : "CERTIFICATE OF APPRECIATION",
     intro: "यस विद्यालयको तर्फबाट",
     prefix: "सुश्री",
     name: "................",
@@ -533,8 +554,8 @@
     Object.assign(state, {
       schoolName: "श्री सरस्वती माध्यमिक विद्यालय",
       schoolAddr: "तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८",
-      title: "प्रशंसा पत्र",
-      subtitle: "CERTIFICATE OF APPRECIATION",
+      title: SET === "pramaan" ? "प्रमाण पत्र" : "प्रशंसा पत्र",
+      subtitle: SET === "pramaan" ? "CERTIFICATE OF ACHIEVEMENT" : "CERTIFICATE OF APPRECIATION",
       intro: "यस विद्यालयको तर्फबाट",
       prefix: "सुश्री",
       name: "................",
@@ -629,7 +650,7 @@
     withButton(this, "Rendering…", async () => {
       const canvas = await renderCanvas();
       const a = document.createElement("a");
-      a.download = "prashansa-patra.png";
+      a.download = SET === "pramaan" ? "pramaan-patra.png" : "prashansa-patra.png";
       a.href = canvas.toDataURL("image/png");
       a.click();
     });
@@ -645,7 +666,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "prashansa-patra.pdf";
+      a.download = SET === "pramaan" ? "pramaan-patra.pdf" : "prashansa-patra.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -653,7 +674,7 @@
     });
   });
 
-  if (state.theme !== themes[0].id) frame.src = state.theme + ".html";
+  if (SET === "pramaan" || state.theme !== themes[0].id) frame.src = state.theme + ".html";
 </script>
 </body>
 </html>
