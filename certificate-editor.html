@@ -419,7 +419,8 @@
         if (k === "body" || k === "wish") state.bodyEdited = true;
         const inp = document.getElementById("in-" + k);
         if (inp) inp.value = el.innerText;
-      }
+      },
+      onReset: () => applyColours(doc)
     });
     setTimeout(scaleFrame, 250);
   }
@@ -478,6 +479,7 @@
     document.getElementById("in-" + k).addEventListener("input", e => {
       state[k] = e.target.value;
       applyColours(frame.contentDocument);
+      if (ce) ce.reapply();
     });
   });
   syncColourInputs();

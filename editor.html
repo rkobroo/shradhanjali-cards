@@ -322,7 +322,8 @@
         if (k === "msg1" || k === "msg2") state.msgEdited = true;
         const inp = document.getElementById("in-" + k);
         if (inp) inp.value = el.innerText;
-      }
+      },
+      onReset: () => applyColours(doc)
     });
     setTimeout(scaleFrame, 250);
   }
@@ -384,6 +385,7 @@
     inp.addEventListener("input", () => {
       state[k] = inp.value;
       applyColours(frame.contentDocument);
+      if (ce) ce.reapply();
     });
   });
   syncColourInputs();

@@ -88,6 +88,11 @@
       .ce-color { width: 26px; height: 26px; flex: 0 0 auto; }
       .ce-size { flex: 0 0 auto; }
       .ce-sep { flex: 0 0 auto; }
+      .ce-handle { width: 18px; height: 18px; }
+      .ce-handle.nw { left: -10px; top: -10px; }
+      .ce-handle.ne { right: -10px; top: -10px; }
+      .ce-handle.sw { left: -10px; bottom: -10px; }
+      .ce-handle.se { right: -10px; bottom: -10px; }
     }
   `;
 
@@ -444,6 +449,8 @@
       if (!selected) return;
       delete layout[selected.key];
       applyItem(selected, elFor(selected));
+      if (cfg.onReset) cfg.onReset();
+      applyAll();
       syncTool();
       updateBox();
       cfg.onChange && cfg.onChange();
@@ -486,7 +493,7 @@
         if (!drag || drag.el !== el) return;
         const sdx = e.clientX - drag.sx;
         const sdy = e.clientY - drag.sy;
-        if (!drag.moved && Math.hypot(sdx, sdy) < 5) return;
+        if (!drag.moved && Math.hypot(sdx, sdy) < Math.max(4, 6 / scale())) return;
         drag.moved = true;
         const st = entry(item.key);
         st.x = drag.ox + sdx;
@@ -535,10 +542,7 @@
     doc.addEventListener("keydown", onDocKeyDown);
 
     const onParentPointerDown = e => {
-      if (e.target.closest(".ce-layer")) return;
-      if (e.target === stage || (stage.contains(e.target) && e.target.id !== "frame")) {
-        // Clicks on the stage frame itself still reach the iframe.
-      }
+      if (e.target && e.target.closest && e.target.closest(".ce-layer")) return;
       deselect();
     };
     document.addEventListener("pointerdown", onParentPointerDown, true);
