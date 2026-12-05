@@ -10,13 +10,13 @@
 Free, original memorial-card designs inspired by the classic layout.
 All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
 
-| # | Design | Colors |
-|---|--------|--------|
-| 1 | Classic | Cream + gold, blue florals |
-| 2 | Maroon | Ivory + maroon, gold arch |
-| 3 | Teal | White + teal, minimal circle |
-| 4 | Navy | Navy + gold, rectangle |
-| 5 | Blush | Blush + rose gold, scallop |
+| # | Design | Look |
+|---|--------|------|
+| 1 | Classic | Cream + gold double frame, blue floral corners, Kokila heading |
+| 2 | Maroon | Ivory + maroon arch frame, gold lines, floral corners |
+| 3 | Teal | White + teal minimal line frame, circle photo, Nirmala UI |
+| 4 | Navy | Dark navy + gold art-deco stepped corners, rectangle photo |
+| 5 | Blush | Blush + rose-gold dotted scallop, garland, Utsaah serif |
 
 ## Files
 - `nepali-*.png` — high-res image (1500×2100)
@@ -42,6 +42,12 @@ All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
 4. Run `render.ps1` (right-click → Run with PowerShell) to regenerate the PNG and PDF.
 
 Or use the online editor — no file editing needed: https://rkobroo.github.io/shradhanjali-cards/editor.html
+
+The editor also lets you:
+- pick the **heading**, **body**, **date-label** and **date** colours (applied instantly, and included in PNG/PDF exports)
+- upload a photo (or remove it to get the placeholder silhouette)
+- click any text on the card to edit it directly
+- download a print-ready **1500 × 2100 px** PNG or PDF
 
 ## Nepali phrases used
 - **श्रद्धाञ्जली** — tribute / homage

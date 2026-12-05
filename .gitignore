@@ -6,3 +6,9 @@ original-thumb.jpg
 serve.js
 host.js
 node_modules/
+
+measure.js
+test-editor.js
+test-*.png
+package.json
+package-lock.json
