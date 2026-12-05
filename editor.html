@@ -120,7 +120,9 @@
       <div class="field"><label for="in-title">Title</label><input id="in-title" value="श्रद्धाञ्जली"></div>
       <div class="field"><label for="in-prefix">Prefix</label><input id="in-prefix" value="स्वर्गीय"></div>
       <div class="field"><label for="in-name">Name</label><input id="in-name" value="श्री ................"></div>
+      <div class="field"><label for="in-dobLbl">Left label</label><input id="in-dobLbl" value="जन्म मिति"></div>
       <div class="field"><label for="in-dob">Date of birth (left)</label><input id="in-dob" value="वि.सं. १९८० साउन १५"></div>
+      <div class="field"><label for="in-dodLbl">Right label</label><input id="in-dodLbl" value="मृत्यु मिति"></div>
       <div class="field"><label for="in-dod">Date of death (right)</label><input id="in-dod" value="वि.सं. २०८१ असोज ३"></div>
       <div class="field"><label for="in-msg1">Message 1</label><textarea id="in-msg1">भगवानले उहाँको आत्मालाई चिरशान्ति दिनुहोस् र शोकाकुल परिवारलाई यो दुःख सहन गर्ने शक्ति दिनुहोस्।</textarea></div>
       <div class="field"><label for="in-msg2">Message 2</label><textarea id="in-msg2">उहाँको अमूल्य योगदान, माया र सम्झना सधैं हाम्रा हृदयमा रहनेछ।</textarea></div>
@@ -183,7 +185,9 @@
     title: "श्रद्धाञ्जली",
     prefix: "स्वर्गीय",
     name: "श्री ................",
+    dobLbl: "जन्म मिति",
     dob: "वि.सं. १९८० साउन १५",
+    dodLbl: "मृत्यु मिति",
     dod: "वि.सं. २०८१ असोज ३",
     msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति प्रदान गरून् र शोकाकुल परिवारलाई यो गहिरो दुःख सहन गर्ने धैर्य र शक्ति दिनुहोस्। उहाँको असामयिक निधनले हाम्रो हृदयमा निको नहुने घाउ लागेको छ।",
     msg2: "उहाँको मायालु व्यवहार, निस्वार्थ योगदान र मिठो सम्झना सधैं हाम्रा हृदयमा जीवित रहनेछ। उहाँको आत्माले सद्गति प्राप्त गरून् भनी ईश्वरसँग प्रार्थना गर्दछौं।",
@@ -210,6 +214,8 @@
     if (key === "msg2") return doc.querySelectorAll(".msg")[1];
     if (key === "dob") return doc.querySelector(".life-date.dob .val");
     if (key === "dod") return doc.querySelector(".life-date.dod .val");
+    if (key === "dobLbl") return doc.querySelector(".life-date.dob .lbl");
+    if (key === "dodLbl") return doc.querySelector(".life-date.dod .lbl");
     return doc.querySelector("." + key);
   }
 
@@ -220,7 +226,7 @@
 
   function applyState(doc) {
     if (!doc) return;
-    ["title", "prefix", "name", "dob", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
+    ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
       const el = getEl(doc, k);
       if (el) el.textContent = state[k];
     });
@@ -234,7 +240,7 @@
 
   function bindEditable(doc) {
     if (!doc) return;
-    ["title", "prefix", "name", "dob", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
+    ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
       const el = getEl(doc, k);
       if (!el) return;
       el.setAttribute("contenteditable", "true");
@@ -289,7 +295,7 @@
   });
 
   // text inputs
-  ["title", "prefix", "name", "dob", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
+  ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
     const inp = document.getElementById("in-" + k);
     inp.value = state[k];
     inp.addEventListener("input", () => {
@@ -327,7 +333,9 @@
       title: "श्रद्धाञ्जली",
       prefix: "स्वर्गीय",
       name: "श्री ................",
+      dobLbl: "जन्म मिति",
       dob: "वि.सं. १९८० साउन १५",
+      dodLbl: "मृत्यु मिति",
       dod: "वि.सं. २०८१ असोज ३",
       msg1: "भगवानले उहाँको आत्मालाई चिरशान्ति प्रदान गरून् र शोकाकुल परिवारलाई यो गहिरो दुःख सहन गर्ने धैर्य र शक्ति दिनुहोस्। उहाँको असामयिक निधनले हाम्रो हृदयमा निको नहुने घाउ लागेको छ।",
       msg2: "उहाँको मायालु व्यवहार, निस्वार्थ योगदान र मिठो सम्झना सधैं हाम्रा हृदयमा जीवित रहनेछ। उहाँको आत्माले सद्गति प्राप्त गरून् भनी ईश्वरसँग प्रार्थना गर्दछौं।",
@@ -336,7 +344,7 @@
       photo: null,
       msgEdited: false
     });
-    ["title", "prefix", "name", "dob", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
+    ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
       document.getElementById("in-" + k).value = state[k];
     });
     applyState(frame.contentDocument);
