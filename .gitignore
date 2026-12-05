@@ -1,6 +1,7 @@
 ﻿*.log
 _uploaded.json
 _test.html
+_test*
 hosted-url.txt
 original-thumb.jpg
 serve.js
@@ -8,10 +9,17 @@ host.js
 node_modules/
 
 measure.js
+measure-certs.js
+scale-test.js
+base-test.js
+update-editor-themes.js
 test-*.js
 test-*.png
 test-foreign.svg
 out-*
 crop-title.png
+prashansa-patra.png
+prashansa-patra.pdf
+saraswati.png
 package.json
 package-lock.json

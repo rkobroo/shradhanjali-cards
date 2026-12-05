@@ -82,6 +82,14 @@
     border-radius: 6px; background: none; cursor: pointer;
   }
 
+  .sliders { display: flex; flex-direction: column; gap: 14px; }
+  .slider-field .row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .slider-field .row span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .slider-field output { font-size: 12px; font-weight: 700; color: var(--gold2); }
+  .slider-field input[type=range] {
+    width: 100%; accent-color: var(--gold); height: 18px; cursor: pointer;
+  }
+
   .logo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .logo-row input[type=file] { font-size: 12px; color: var(--muted); max-width: 100%; }
   .note { margin: 7px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
@@ -162,7 +170,7 @@
         <div class="field"><label for="in-ref">Ref number</label><input id="in-ref" value="०८३/०५४"></div>
       </div>
       <div class="two">
-        <div class="field"><label for="in-dateLbl">Date label</label><input id="in-dateLbl" value="मिति"></div>
+        <div class="field"><label for="in-dateLbl">Date label</label><input id="in-dateLbl" value="प्रदत्त मिति"></div>
         <div class="field"><label for="in-date">Date</label><input id="in-date" value="२०८३/०८/१२"></div>
       </div>
       <div class="two">
@@ -172,6 +180,10 @@
       <div class="two">
         <div class="field"><label for="in-sign2Name">Signature 2 name</label><input id="in-sign2Name" value="गीता चौधरी"></div>
         <div class="field"><label for="in-sign2Role">Signature 2 title</label><input id="in-sign2Role" value="अध्यक्ष, विद्यालय व्यवस्थापन समिति"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="in-sign3Name">Signature 3 name</label><input id="in-sign3Name" value="रामबहादुर थापा"></div>
+        <div class="field"><label for="in-sign3Role">Signature 3 title</label><input id="in-sign3Role" value="वडा अध्यक्ष"></div>
       </div>
     </div>
 
@@ -183,7 +195,22 @@
         <label class="color-field" for="in-accentColor"><span>Frame / accent</span><input type="color" id="in-accentColor" value="#b3123c"></label>
         <label class="color-field" for="in-accent2Color"><span>Gold / detail</span><input type="color" id="in-accent2Color" value="#c9962e"></label>
       </div>
-      <p class="note">Changes apply instantly — including the frame, ornaments and seal. Switching design restores that design's palette.</p>
+      <p class="note">Changes apply instantly — including the heading, body, frame, ornaments and Saraswati background. Switching design restores that design's palette.</p>
+    </div>
+
+    <div class="group">
+      <label>Text size</label>
+      <div class="sliders">
+        <div class="slider-field">
+          <div class="row"><span>Heading size</span><output id="titleScaleOut">100%</output></div>
+          <input type="range" id="titleScale" min="90" max="115" step="1" value="100">
+        </div>
+        <div class="slider-field">
+          <div class="row"><span>Main text size</span><output id="bodyScaleOut">110%</output></div>
+          <input type="range" id="bodyScale" min="90" max="120" step="1" value="110">
+        </div>
+      </div>
+      <p class="note">Main text is set a little larger by default. Fine-tune it to fit your wording — 90% to 120%.</p>
     </div>
 
     <div class="group">
@@ -216,21 +243,21 @@
 <script src="jspdf.umd.min.js"></script>
 <script>
   const themes = [
-    { id: "prashansa-1-gurans",   name: "गुराँस — Crimson & Gold",      head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
-      body: "विद्यालयको अतिरिक्त क्रियाकलापमा पुर्‍याउनुभएको अमूल्य योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
-      wish: "तपाईंको उज्ज्वल भविष्यको कामना गर्दछौं।" },
-    { id: "prashansa-2-himal",    name: "हिमाल — Deep Blue & Snow",      head: "#0d3b73", ink: "#22303f", accent: "#0f4c81", accent2: "#c79a3a",
-      body: "विद्यालयको वार्षिक खेलकुद प्रतियोगितामा उत्कृष्ट प्रदर्शन गरी विद्यालयको गौरव बढाउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।",
+    { id: "prashansa-1-gurans", name: "गुराँस — Crimson & Gold", head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
+      body: "यस विद्यालयमा लामो समयदेखि इमानदारी, निष्ठा र लगनशीलताका साथ सेवा गर्दै विद्यार्थीहरूको सर्वाङ्गीण विकास, अनुशासन, नैतिक शिक्षा तथा सिकाइ उपलब्धिमा उल्लेखनीय योगदान पुर्‍याउनुभएकोमा यस विद्यालय परिवार हार्दिक आभार व्यक्त गर्दछ। तपाईंले कक्षा कोठामा मात्र नभई पाठ्यक्रम बाहिरका गतिविधि, खेलकुद, सांस्कृतिक कार्यक्रम र सामुदायिक सेवामा समेत सक्रिय सहभागिता जनाउनुभयो। तपाईंको मेहनत, समर्पण, धैर्य र आदर्श कार्यशैली सम्पूर्ण शिक्षक तथा विद्यार्थीहरूका लागि सदैव प्रेरणादायी रहनेछ।",
+      wish: "तपाईंको उज्ज्वल भविष्य, सुस्वास्थ्य र निरन्तर प्रगतिको हार्दिक कामना गर्दछौं।" },
+    { id: "prashansa-2-himal", name: "हिमाल — Deep Blue & Snow", head: "#0d3b73", ink: "#22303f", accent: "#0f4c81", accent2: "#c79a3a",
+      body: "विद्यालयको वार्षिक खेलकुद प्रतियोगिता तथा जिल्लास्तरीय खेल प्रतियोगिताहरूमा उत्कृष्ट प्रदर्शन गरी विद्यालयको गौरव र प्रतिष्ठा बढाउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ। तपाईंको अनुशासन, टिम भावना, निरन्तर अभ्यास, खेलभावना र नेतृत्वले सम्पूर्ण विद्यालय परिवारलाई गर्वित तुल्याएको छ। मैदानमा देखाउनुभएको साहस, सहनशीलता र अनुशासनले अन्य विद्यार्थीहरूलाई पनि स्वस्थ प्रतिस्पर्धा र शारीरिक सक्षमतातर्फ प्रेरित गरेको छ।",
       wish: "तपाईंको उज्ज्वल भविष्य र सफलताको हार्दिक कामना गर्दछौं।" },
-    { id: "prashansa-3-pagoda",   name: "पगोडा — Heritage Ivory",        head: "#8f3418", ink: "#3a2a1e", accent: "#9c3b1e", accent2: "#b8862f",
-      body: "यस विद्यालयमा लामो समयदेखि इमानदारीपूर्वक सेवा गरी शिक्षण क्षेत्रमा पुर्‍याउनुभएको अमूल्य योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
+    { id: "prashansa-3-pagoda", name: "पगोडा — Heritage Ivory", head: "#8f3418", ink: "#3a2a1e", accent: "#9c3b1e", accent2: "#b8862f",
+      body: "यस विद्यालयमा लामो समयदेखि इमानदारीपूर्वक सेवा गरी शिक्षण, मार्गदर्शन, पाठ्यक्रम विकास, परीक्षा व्यवस्थापन तथा विद्यार्थी अनुशासनमा अमूल्य योगदान पुर्‍याउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ। तपाईंको अनुभव, स्नेह, धैर्य र समर्पणले विद्यालयको शैक्षिक वातावरणलाई थप जीवन्त, अनुशासित र प्रभावकारी बनाएको छ। तपाईंले नयाँ शिक्षकहरूलाई गर्नुभएको मार्गदर्शन र विद्यार्थीहरूप्रतिको अपनत्वपूर्ण व्यवहार सधैं स्मरणीय रहनेछ।",
       wish: "तपाईंको सुस्वास्थ्य, दीर्घायु र सुखमय जीवनको कामना गर्दछौं।" },
     { id: "prashansa-4-lalmohar", name: "लालमोहर — Forest Green & Gold", head: "#1f5136", ink: "#2b2b25", accent: "#1f5136", accent2: "#b8912f",
-      body: "विद्यालयको अनुशासन, स्वच्छता र पठन संस्कृतिलाई उच्च बनाउन पुर्‍याउनुभएको उल्लेखनीय योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
-      wish: "तपाईंको उज्ज्वल भविष्यको कामना गर्दछौं।" },
-    { id: "prashansa-5-modern",   name: "आधुनिक — Crimson & Blue",       head: "#0b2f6b", ink: "#232a35", accent: "#d81b3f", accent2: "#0b2f6b",
-      body: "विद्यालयको प्रतिनिधित्व गर्दै जिल्लास्तरीय विज्ञान प्रदर्शनीमा प्रथम स्थान हासिल गर्नुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।",
-      wish: "तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको कामना गर्दछौं।" }
+      body: "विद्यालयको अनुशासन, स्वच्छता, पुस्तकालय संस्कृति, पठन वातावरण तथा सहपाठ्यक्रम गतिविधिलाई उच्च बनाउन पुर्‍याउनुभएको उल्लेखनीय योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ। तपाईंको नेतृत्व, सक्रियता, सकारात्मक सोच र सामूहिक भावनाले विद्यार्थीहरूमा असल बानी, अनुशासन र सिकाइप्रतिको लगाव बढाउन महत्त्वपूर्ण भूमिका खेलेको छ। तपाईंको पहलमा भएका सरसफाइ तथा पुस्तकालय अभियानले विद्यालयको शैक्षिक वातावरणलाई थप मर्यादित र आकर्षक बनाएको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्य र सफलताको कामना गर्दछौं।" },
+    { id: "prashansa-5-modern", name: "आधुनिक — Crimson & Blue", head: "#0b2f6b", ink: "#232a35", accent: "#d81b3f", accent2: "#0b2f6b",
+      body: "विद्यालयको प्रतिनिधित्व गर्दै जिल्लास्तरीय विज्ञान प्रदर्शनी तथा नवप्रवर्तन प्रतियोगितामा प्रथम स्थान हासिल गरी विद्यालयको नाम उच्च बनाउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ। तपाईंको वैज्ञानिक सोच, अनुसन्धानशील स्वभाव, सिर्जनशीलता, समस्या समाधानको क्षमता र कठिन परिश्रमले सम्पूर्ण विद्यार्थीहरूलाई नवप्रवर्तनतर्फ प्रेरित गरेको छ। तपाईंले प्रस्तुत गर्नुभएको परियोजनाले व्यवहारिक ज्ञान, वातावरण संरक्षण र सामुदायिक उपयोगिताको सन्देश दिएको छ।",
+      wish: "तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको हार्दिक कामना गर्दछौं।" }
   ];
 
   const params = new URLSearchParams(location.search);
@@ -250,21 +277,25 @@
     wish: startObj.wish,
     refLbl: "पत्र संख्या",
     ref: "०८३/०५४",
-    dateLbl: "मिति",
+    dateLbl: "प्रदत्त मिति",
     date: "२०८३/०८/१२",
     sign1Name: "टेकबहादुर ओली",
     sign1Role: "प्रधानाध्यापक",
     sign2Name: "गीता चौधरी",
     sign2Role: "अध्यक्ष, विद्यालय व्यवस्थापन समिति",
+    sign3Name: "रामबहादुर थापा",
+    sign3Role: "वडा अध्यक्ष",
     headingColor: startObj.head,
     textColor: startObj.ink,
     accentColor: startObj.accent,
     accent2Color: startObj.accent2,
+    bodyScale: 110,
+    titleScale: 100,
     logo: null,
     bodyEdited: false
   };
 
-  const TEXT_KEYS = ["schoolName", "schoolAddr", "title", "subtitle", "intro", "prefix", "name", "body", "wish", "refLbl", "ref", "dateLbl", "date", "sign1Name", "sign1Role", "sign2Name", "sign2Role"];
+  const TEXT_KEYS = ["schoolName", "schoolAddr", "title", "subtitle", "intro", "prefix", "name", "body", "wish", "refLbl", "ref", "dateLbl", "date", "sign1Name", "sign1Role", "sign2Name", "sign2Role", "sign3Name", "sign3Role"];
   const COLOR_KEYS = ["headingColor", "textColor", "accentColor", "accent2Color"];
 
   const SEL = {
@@ -277,14 +308,16 @@
     name: ".recipient .name",
     body: ".body",
     wish: ".wish",
-    refLbl: ".meta .ref .lbl",
-    ref: ".meta .ref .val",
-    dateLbl: ".meta .date .lbl",
-    date: ".meta .date .val",
+    refLbl: ".corner-meta .ref .lbl",
+    ref: ".corner-meta .ref .val",
+    dateLbl: ".corner-meta .date .lbl",
+    date: ".corner-meta .date .val",
     sign1Name: ".sign.s1 .sign-name",
     sign1Role: ".sign.s1 .sign-role",
     sign2Name: ".sign.s2 .sign-name",
-    sign2Role: ".sign.s2 .sign-role"
+    sign2Role: ".sign.s2 .sign-role",
+    sign3Name: ".sign.s3 .sign-name",
+    sign3Role: ".sign.s3 .sign-role"
   };
 
   const frame = document.getElementById("frame");
@@ -311,8 +344,17 @@
     cert.style.setProperty("--accent2", state.accent2Color);
     doc.querySelectorAll(".cert svg[data-themed]").forEach(svg => {
       svg.style.color = state.accentColor;
+      svg.style.setProperty("--c1", state.accentColor);
       svg.style.setProperty("--c2", state.accent2Color);
     });
+  }
+
+  function applySizes(doc) {
+    if (!doc) return;
+    const cert = doc.querySelector(".cert");
+    if (!cert) return;
+    cert.style.setProperty("--body-scale", String(state.bodyScale / 100));
+    cert.style.setProperty("--title-scale", String(state.titleScale / 100));
   }
 
   function renderLogo(doc) {
@@ -333,6 +375,7 @@
       if (el) el.textContent = state[k];
     });
     applyColours(doc);
+    applySizes(doc);
     renderLogo(doc);
   }
 
@@ -435,6 +478,31 @@
   });
   syncColourInputs();
 
+  // text size sliders
+  const bodyScaleEl = document.getElementById("bodyScale");
+  const titleScaleEl = document.getElementById("titleScale");
+  const bodyScaleOut = document.getElementById("bodyScaleOut");
+  const titleScaleOut = document.getElementById("titleScaleOut");
+
+  function syncSizeControls() {
+    bodyScaleEl.value = state.bodyScale;
+    titleScaleEl.value = state.titleScale;
+    bodyScaleOut.textContent = state.bodyScale + "%";
+    titleScaleOut.textContent = state.titleScale + "%";
+  }
+
+  bodyScaleEl.addEventListener("input", e => {
+    state.bodyScale = Number(e.target.value);
+    bodyScaleOut.textContent = state.bodyScale + "%";
+    applySizes(frame.contentDocument);
+  });
+  titleScaleEl.addEventListener("input", e => {
+    state.titleScale = Number(e.target.value);
+    titleScaleOut.textContent = state.titleScale + "%";
+    applySizes(frame.contentDocument);
+  });
+  syncSizeControls();
+
   // logo
   document.getElementById("logoInput").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0];
@@ -466,16 +534,20 @@
       wish: t.wish,
       refLbl: "पत्र संख्या",
       ref: "०८३/०५४",
-      dateLbl: "मिति",
+      dateLbl: "प्रदत्त मिति",
       date: "२०८३/०८/१२",
       sign1Name: "टेकबहादुर ओली",
       sign1Role: "प्रधानाध्यापक",
       sign2Name: "गीता चौधरी",
       sign2Role: "अध्यक्ष, विद्यालय व्यवस्थापन समिति",
+      sign3Name: "रामबहादुर थापा",
+      sign3Role: "वडा अध्यक्ष",
       headingColor: t.head,
       textColor: t.ink,
       accentColor: t.accent,
       accent2Color: t.accent2,
+      bodyScale: 110,
+      titleScale: 100,
       logo: null,
       bodyEdited: false
     });
@@ -485,15 +557,33 @@
     });
     document.getElementById("logoInput").value = "";
     syncColourInputs();
+    syncSizeControls();
     applyState(frame.contentDocument);
   });
 
-  function buildSvg() {
+  function fileToDataUrl(url) {
+    return fetch(url).then(r => r.blob()).then(blob => new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    }));
+  }
+
+  async function buildSvg() {
     const doc = frame.contentDocument;
     const cert = doc.querySelector(".cert");
     const clone = cert.cloneNode(true);
     const tex = clone.querySelector(".texture");
     if (tex) tex.remove();
+    // Inline images (Saraswati background, uploaded logo) so the SVG export is self-contained.
+    for (const img of clone.querySelectorAll("img")) {
+      const src = img.getAttribute("src");
+      if (!src || src.startsWith("data:")) continue;
+      try {
+        img.setAttribute("src", await fileToDataUrl(new URL(src, doc.URL || location.href).href));
+      } catch (e) { /* keep original if it cannot be inlined */ }
+    }
     clone.querySelectorAll("svg").forEach(s => s.setAttribute("xmlns", "http://www.w3.org/2000/svg"));
     const ser = new XMLSerializer();
     const styles = [...doc.querySelectorAll("style")].map(s => ser.serializeToString(s)).join("\n");
@@ -505,7 +595,7 @@
   }
 
   async function renderCanvas() {
-    const svg = buildSvg();
+    const svg = await buildSvg();
     const img = new Image();
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     await img.decode();

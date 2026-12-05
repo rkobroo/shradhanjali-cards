@@ -26,13 +26,15 @@ Five more original templates, **2100 × 1500 px** (landscape), for schools, club
 
 | # | Design | Look |
 |---|--------|------|
-| 1 | Crimson Rhododendron (गुराँस) | Crimson + gold double frame, rhododendron-and-leaf corner art, Kokila heading |
-| 2 | Himalayan Blue (हिमाल) | Navy frame with corner ticks, snow-peak skyline, Nirmala UI heading |
-| 3 | Heritage Pagoda (पगोडा) | Ivory + terracotta double frame, mandala-arc corners, Aparajita heading |
-| 4 | Lal Mohar Green (लालमोहर) | Forest green + gold official frame, gold rosettes, Kokila heading |
-| 5 | Modern Nepal (आधुनिक) | Clean white frame, crimson/blue edge bars, diagonal corners, Nirmala UI |
+| 1 | Crimson Rhododendron (गुराँस) | Crimson + gold ornate frame, rhododendron motif, Kokila heading |
+| 2 | Himalayan Blue (हिमाल) | Navy + gold ornate frame, diamond motif, Nirmala UI heading |
+| 3 | Heritage Pagoda (पगोडा) | Terracotta + gold ornate frame, pagoda motif, Aparajita heading |
+| 4 | Lal Mohar Green (लालमोहर) | Forest green + gold ornate frame, rosette motif, Kokila heading |
+| 5 | Modern Nepal (आधुनिक) | Crimson/blue + gold ornate frame, sparkle motif, Nirmala UI heading |
 
-Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, citation paragraph, wishes, letter number, B.S. date, two signature blocks and a school seal.
+All five share the same layered gold borders, corner filigree and a faint Saraswati watermark; only the palette, heading font and title motif change.
+
+Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, a long detailed citation, wishes, letter number, the B.S. date in the **top-left corner**, three signature blocks, layered ornate gold borders with corner filigree, and a soft low-opacity **Saraswati watermark** — with no school seal.
 
 ## Files
 - `nepali-*.png` — high-res image (1500×2100)
@@ -43,6 +45,8 @@ Each certificate includes a school logo placeholder, institution name and addres
 - `prashansa-*.html` — editable certificate source
 - `generate.js` — rebuilds the 5 card HTML files
 - `generate-certificates.js` — rebuilds the 5 certificate HTML files
+- `saraswati.webp` — soft-edged Saraswati watermark used behind the certificates (public-domain Raja Ravi Varma painting)
+- `make-saraswati.js` — regenerates the feathered watermark from `saraswati.jpg`
 - `render.ps1` — re-renders card PNG + PDF after editing
 - `render-certificates.ps1` — re-renders certificate PNG + PDF after editing
 - `certificates.html` — certificate gallery
@@ -78,9 +82,10 @@ The editor also lets you:
 Open https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html (or run `certificate-editor.html` locally next to the `prashansa-*.html` files).
 
 - switch between the five designs — each keeps its own frame, ornaments and palette
-- edit the school name, address, heading, subtitle, intro, recipient, citation, wish, letter number, date and both signatures
+- edit the school name, address, heading, subtitle, intro, recipient, citation, wish, letter number, top-left date and three signatures
 - **upload a school logo** (PNG with transparency works best) or click the logo circle; remove it with one button
 - change **heading**, **body**, **frame/accent** and **gold/detail** colours live
+- adjust the **heading size** (90–115%) and **main text size** (90–120%) with live sliders
 - download a **2100 × 1500 px PNG** or a landscape **PDF**
 
 Exports are rendered with the browser's own layout engine, so Devanagari conjuncts and matras stay intact.
