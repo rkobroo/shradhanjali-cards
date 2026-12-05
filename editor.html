@@ -184,8 +184,6 @@
   </section>
 </main>
 
-<script src="html2canvas.min.js"></script>
-<script src="jspdf.umd.min.js"></script>
 <script src="canvas-edit.js"></script>
 <script>
   const themes = [
@@ -469,7 +467,21 @@
     });
   }
 
+  // Heavy export libraries load on demand so the editor opens instantly.
+  const libPromises = {};
+  function loadLib(name, src) {
+    if (!libPromises[name]) {
+      libPromises[name] = new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = src; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    return libPromises[name];
+  }
+
   async function renderCanvas() {
+    await loadLib("html2canvas", "html2canvas.min.js");
     const doc = frame.contentDocument;
     const card = doc.querySelector(".card");
     const tex = doc.querySelector(".texture");
@@ -513,6 +525,7 @@
   document.getElementById("downloadPdf").addEventListener("click", function () {
     withButton(this, "Rendering…", async () => {
       const canvas = await renderCanvas();
+      await loadLib("jspdf", "jspdf.umd.min.js");
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);

@@ -241,7 +241,6 @@
   </section>
 </main>
 
-<script src="jspdf.umd.min.js"></script>
 <script src="canvas-edit.js"></script>
 <script>
   const PRASHANSA_THEMES = [
@@ -656,9 +655,23 @@
     });
   });
 
+  // jsPDF is big (356 KB) — load it only when the user actually exports a PDF.
+  let jspdfPromise = null;
+  function loadJsPdf() {
+    if (!jspdfPromise) {
+      jspdfPromise = new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "jspdf.umd.min.js"; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    return jspdfPromise;
+  }
+
   document.getElementById("downloadPdf").addEventListener("click", function () {
     withButton(this, "Rendering…", async () => {
       const canvas = await renderCanvas();
+      await loadJsPdf();
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 297, 210);

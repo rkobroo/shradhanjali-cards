@@ -275,7 +275,7 @@
     const el = document.createElement("article");
     el.className = "card";
     el.innerHTML = `
-      <div class="thumb"><img src="${d.id}.png" alt="${d.title}" loading="lazy"></div>
+      <div class="thumb"><img src="thumb/${d.id}.jpg" alt="${d.title}" loading="lazy" decoding="async"></div>
       <div class="meta">
         <h3>${d.title}</h3>
         <p>${d.desc}</p>
