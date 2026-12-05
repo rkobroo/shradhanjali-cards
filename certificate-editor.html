@@ -35,7 +35,7 @@
   .nav-links a:hover { color: var(--gold2); }
 
   .editor { width: min(1440px, 95vw); margin: 26px auto 70px; display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
-  @media (max-width: 980px) { .editor { grid-template-columns: 1fr; } .stage-wrap { order: -1; } }
+  @media (max-width: 980px) { .editor { grid-template-columns: 42% 58%; width: 100%; height: calc(100dvh - 64px); margin: 0 auto; gap: 0; } .panel { height: 100%; overflow-y: auto; border-radius: 0; padding: 14px; } .stage-wrap { height: 100%; overflow: auto; padding: 10px; } }
 
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; }
   @media (max-width: 980px) { .panel { position: static; max-height: none; } }
@@ -111,6 +111,11 @@
   .stage-wrap { display: flex; flex-direction: column; align-items: center; }
   .export-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: min(880px, 100%); margin-top: 14px; }
   .export-bar .btn { flex: 1 1 160px; }
+  .stage-wrap { align-items: flex-start; }
+  .export-bar, .hint, .badge { margin-left: auto; margin-right: auto; }
+  .zoom-ctl { display: flex; gap: 6px; flex: 0 0 auto; align-items: center; }
+  .zoom-btn { padding: 8px 12px; min-width: 44px; }
+  #zoomLabel { min-width: 62px; }
   .stage {
     position: relative; width: min(880px, 100%); aspect-ratio: 2100 / 1485;
     border-radius: 12px; overflow: hidden; background: #0c0e12;
@@ -235,6 +240,7 @@
       <button class="btn primary" id="downloadPng" type="button">⬇ Download PNG (HD)</button>
       <button class="btn primary" id="downloadPdf" type="button">⬇ Download PDF</button>
       <button class="btn" id="reset" type="button">↺ Reset text</button>
+      <span class="zoom-ctl"><button class="btn zoom-btn" id="zoomOut" type="button" title="Zoom out preview">−</button><button class="btn zoom-btn" id="zoomLabel" type="button" title="Reset zoom">100%</button><button class="btn zoom-btn" id="zoomIn" type="button" title="Zoom in preview">+</button></span>
     </div>
     <p class="hint">Tap text to select · drag to move · corner handles to resize · double-click&nbsp;/&nbsp;✎ to type.</p>
     <span class="badge">Export: A4 landscape (297 × 210 mm) · PNG &amp; PDF</span>
@@ -367,6 +373,21 @@
     frame.style.transform = "scale(" + s + ")";
   }
 
+  // Preview zoom (controls live below the preview, next to Download/Reset).
+  let zoomLevel = 1;
+  const STAGE_MAXW = 880;
+  function applyZoom() {
+    const wrap = stage.parentElement;
+    if (wrap) stage.style.width = Math.round(Math.min(wrap.clientWidth, STAGE_MAXW) * zoomLevel) + "px";
+    scaleFrame();
+    const lbl = document.getElementById("zoomLabel");
+    if (lbl) lbl.textContent = Math.round(zoomLevel * 100) + "%";
+  }
+  const zin = document.getElementById("zoomIn"), zout = document.getElementById("zoomOut"), zlbl = document.getElementById("zoomLabel");
+  if (zin) zin.addEventListener("click", () => { zoomLevel = Math.min(3, +(zoomLevel + 0.25).toFixed(2)); applyZoom(); });
+  if (zout) zout.addEventListener("click", () => { zoomLevel = Math.max(0.5, +(zoomLevel - 0.25).toFixed(2)); applyZoom(); });
+  if (zlbl) zlbl.addEventListener("click", () => { zoomLevel = 1; applyZoom(); });
+
   function applyColours(doc) {
     if (!doc) return;
     const cert = doc.querySelector(".cert");
@@ -447,7 +468,7 @@
 
   frame.addEventListener("load", initFrame);
   initFrame();
-  window.addEventListener("resize", scaleFrame);
+  window.addEventListener("resize", () => { if (zoomLevel !== 1) applyZoom(); else scaleFrame(); });
 
   // design buttons
   const themesEl = document.getElementById("themes");
