@@ -7,7 +7,7 @@ Get-ChildItem "$dir\nepali-*.html" | ForEach-Object {
     $uri = 'file:///' + ($_.FullName -replace '\\', '/')
     Write-Host "Rendering $n ..."
     & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
-        --window-size=1500,2100 --virtual-time-budget=4000 `
+        --window-size=1500,2121 --virtual-time-budget=4000 `
         --run-all-compositor-stages-before-draw `
         --screenshot="$dir\$n.png" $uri 2>$null
     & $chrome --headless=new --disable-gpu --no-pdf-header-footer `

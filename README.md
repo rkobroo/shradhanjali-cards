@@ -10,7 +10,7 @@
 
 
 Free, original memorial-card designs inspired by the classic layout.
-All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
+All cards are **A4 portrait (210 × 297 mm)**, print-ready.
 
 | # | Design | Look |
 |---|--------|------|
@@ -37,7 +37,7 @@ All five share the same layered gold borders, corner filigree and a faint Sarasw
 Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, a long detailed citation, wishes, letter number, the B.S. date in the **top-left corner**, three signature blocks, layered ornate gold borders with corner filigree, and a soft low-opacity **Saraswati watermark** — with no school seal.
 
 ## Files
-- `nepali-*.png` — high-res image (1500×2100)
+- `nepali-*.png` — high-res image (1500×2121, A4 proportion)
 - `nepali-*.pdf` — vector PDF, same size
 - `nepali-*.html` — editable source
 - `prashansa-*.png` — certificate image (2100×1485, A4 proportion)
@@ -51,6 +51,7 @@ Each certificate includes a school logo placeholder, institution name and addres
 - `render-certificates.ps1` — re-renders certificate PNG + PDF after editing
 - `certificates.html` — certificate gallery
 - `certificate-editor.html` — certificate editor
+- `nepali-shradhanjali-cards.zip` — all 5 memorial cards (PNG + PDF + HTML + generators)
 - `prashansa-patra-certificates.zip` — all 5 certificates (PNG + PDF + HTML + generators)
 - `preview.html` — contact sheet of all card designs
 
@@ -75,7 +76,7 @@ The editor also lets you:
 - pick the **heading**, **body**, **date-label** and **date** colours (applied instantly, and included in PNG/PDF exports)
 - upload a photo (or remove it to get the placeholder silhouette)
 - click any text on the card to edit it directly
-- download a print-ready **1500 × 2100 px** PNG or PDF
+- download an A4-proportion **PNG** or a true **A4 portrait PDF**
 
 ## Certificate editor
 

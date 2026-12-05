@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Ivory & Maroon Arch</title>
 <style>
-@page { size: 1500px 2100px; margin: 0; }
+@page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { width: 1500px; height: 2100px; overflow: hidden; }
+body { width: 1500px; height: 2121px; overflow: hidden; }
 .card {
-  position: relative; width: 1500px; height: 2100px; overflow: hidden;
+  position: relative; width: 1500px; height: 2121px; overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 62%),
     linear-gradient(160deg, #fdf9f4 0%, #f4e7e2 100%);
@@ -19,6 +19,11 @@ body { width: 1500px; height: 2100px; overflow: hidden; }
 }
 .texture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.05; mix-blend-mode: multiply; pointer-events: none; }
 @media print { .texture { display: none !important; } }
+/* The 1500 x 2121 canvas is exactly A4 portrait: scale it onto a 210 x 297 mm page. */
+@media print {
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  .card { zoom: 0.5291; }
+}
 
 .frame{position:absolute;inset:52px;border:8px double #b08d57;border-radius:760px 760px 18px 18px/560px 560px 18px 18px;box-shadow:inset 0 0 0 2px #dcc39a;}
     .frame-inner{position:absolute;inset:26px;border:2px solid #dcc39a;border-radius:740px 740px 10px 10px/540px 540px 10px 10px;opacity:.9;}

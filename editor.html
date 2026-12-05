@@ -96,11 +96,11 @@
 
   .stage-wrap { display: flex; flex-direction: column; align-items: center; }
   .stage {
-    position: relative; width: min(560px, 100%); aspect-ratio: 1500 / 2100;
+    position: relative; width: min(560px, 100%); aspect-ratio: 1500 / 2121;
     border-radius: 12px; overflow: hidden; background: #0c0e12;
     box-shadow: 0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(232,200,115,.15);
   }
-  .stage iframe { position: absolute; top: 0; left: 0; width: 1500px; height: 2100px; border: 0; transform-origin: top left; }
+  .stage iframe { position: absolute; top: 0; left: 0; width: 1500px; height: 2121px; border: 0; transform-origin: top left; }
   .hint { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
   .hint b { color: var(--gold2); font-weight: 600; }
   .badge { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
@@ -179,7 +179,7 @@
       <iframe id="frame" src="nepali-1-classic.html" title="Card preview"></iframe>
     </div>
     <p class="hint">Tip: <b>click any text on the card</b> to edit it directly.</p>
-    <span class="badge">Export: 1500 × 2100 px · PNG &amp; PDF</span>
+    <span class="badge">Export: A4 portrait (210 × 297 mm) · PNG &amp; PDF</span>
   </section>
 </main>
 
@@ -468,7 +468,7 @@
     let canvas;
     try {
       canvas = await html2canvas(card, {
-        width: 1500, height: 2100, scale: 1,
+        width: 1500, height: 2121, scale: 1.654,
         backgroundColor: null, useCORS: true, logging: false
       });
     } finally {
@@ -501,8 +501,8 @@
     withButton(this, "Rendering…", async () => {
       const canvas = await renderCanvas();
       const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "portrait", unit: "px", format: [1500, 2100], hotfixes: ["px_scaling"] });
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 1500, 2100);
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
       const blob = pdf.output("blob");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

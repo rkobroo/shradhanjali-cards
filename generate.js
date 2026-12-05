@@ -302,12 +302,12 @@ function card(t, idx) {
 <meta charset="utf-8">
 <title>${t.label}</title>
 <style>
-@page { size: 1500px 2100px; margin: 0; }
+@page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { width: 1500px; height: 2100px; overflow: hidden; }
+body { width: 1500px; height: 2121px; overflow: hidden; }
 .card {
-  position: relative; width: 1500px; height: 2100px; overflow: hidden;
+  position: relative; width: 1500px; height: 2121px; overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 42%, rgba(255,255,255,${dark ? "0.06" : "0.5"}) 0%, rgba(255,255,255,0) 62%),
     linear-gradient(160deg, ${t.bg1} 0%, ${t.bg2} 100%);
@@ -317,6 +317,11 @@ body { width: 1500px; height: 2100px; overflow: hidden; }
 }
 .texture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${t.texture}; mix-blend-mode: multiply; pointer-events: none; }
 @media print { .texture { display: none !important; } }
+/* The 1500 x 2121 canvas is exactly A4 portrait: scale it onto a 210 x 297 mm page. */
+@media print {
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  .card { zoom: 0.5291; }
+}
 
 ${frameCSS(t)}
 
