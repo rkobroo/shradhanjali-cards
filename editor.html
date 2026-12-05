@@ -302,16 +302,20 @@
     doc.head.appendChild(style);
   }
 
-  frame.addEventListener("load", () => {
+  function initFrame() {
     const doc = frame.contentDocument;
-    if (!doc) return;
+    if (!doc || doc.readyState !== "complete" || doc.__shradhaInit) return;
+    doc.__shradhaInit = true;
     scaleFrame();
     const photo = doc.querySelector(".photo");
     defaultPhotoHTML = photo ? photo.innerHTML : "";
     applyState(doc);
     bindEditable(doc);
     setTimeout(scaleFrame, 250);
-  });
+  }
+
+  frame.addEventListener("load", initFrame);
+  initFrame();
 
   window.addEventListener("resize", scaleFrame);
 
