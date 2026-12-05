@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate editor — प्रशंसा पत्र</title>
+<style>
+  :root {
+    --bg: #0f1115; --bg2: #151821; --panel: #1b1f2a; --line: #2a3040;
+    --gold: #c9a24a; --gold2: #e8c873; --text: #ece7db; --muted: #9aa0ab;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 50% -10%, rgba(201,162,74,.12), transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg2));
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(12px);
+    background: rgba(15,17,21,.75);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { width: min(1440px, 95vw); margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold), #8a6a2a); color: #14110a; font-weight: 700; font-size: 18px; }
+  .brand b { font-family: Georgia, 'Nirmala UI', serif; font-size: 18px; letter-spacing: .4px; font-weight: 600; }
+  .brand small { display: block; font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--gold2); }
+
+  .editor { width: min(1440px, 95vw); margin: 26px auto 70px; display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
+  @media (max-width: 980px) { .editor { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; }
+  @media (max-width: 980px) { .panel { position: static; max-height: none; } }
+  .panel::-webkit-scrollbar { width: 8px; }
+  .panel::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 8px; }
+  .panel h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .panel .sub { margin: 0 0 18px; font-size: 12px; color: var(--muted); }
+
+  .group { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(42,48,64,.7); }
+  .group:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .group > label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+  .themes { display: flex; flex-direction: column; gap: 8px; }
+  .theme {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: #12151d; color: var(--text); cursor: pointer; font: inherit; font-size: 13px;
+    transition: .18s;
+  }
+  .theme:hover { border-color: rgba(232,200,115,.45); }
+  .theme.active { border-color: var(--gold); background: rgba(201,162,74,.09); }
+  .swatch { width: 30px; height: 34px; border-radius: 5px; border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
+
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field textarea {
+    width: 100%; background: #12151d; border: 1px solid var(--line); border-radius: 9px;
+    color: var(--text); padding: 9px 11px; font-size: 14px; font-family: inherit; outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--gold); }
+  .field textarea { min-height: 66px; resize: vertical; line-height: 1.5; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+  .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .color-field {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    background: #12151d; border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+    transition: border-color .15s;
+  }
+  .color-field:hover { border-color: rgba(232,200,115,.45); }
+  .color-field span { font-size: 10.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .color-field input[type=color] {
+    width: 30px; height: 24px; margin-left: auto; padding: 0; border: 1px solid var(--line);
+    border-radius: 6px; background: none; cursor: pointer;
+  }
+
+  .logo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .logo-row input[type=file] { font-size: 12px; color: var(--muted); max-width: 100%; }
+  .note { margin: 7px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: #12151d; color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: .18s;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn.primary { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #17130a; border: 0; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-row .full { grid-column: 1 / -1; }
+
+  .stage-wrap { display: flex; flex-direction: column; align-items: center; }
+  .stage {
+    position: relative; width: min(880px, 100%); aspect-ratio: 2100 / 1500;
+    border-radius: 12px; overflow: hidden; background: #0c0e12;
+    box-shadow: 0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(232,200,115,.15);
+  }
+  .stage iframe { position: absolute; top: 0; left: 0; width: 2100px; height: 1500px; border: 0; transform-origin: top left; }
+  .hint { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .hint b { color: var(--gold2); font-weight: 600; }
+  .badge { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark">॥</div>
+      <div><b>प्रशंसा पत्र</b><small>Certificate editor</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="certificates.html">← Certificate gallery</a>
+      <a href="index.html">Memorial cards</a>
+    </div>
+  </div>
+</header>
+
+<main class="editor">
+  <aside class="panel">
+    <h2>Customize certificate</h2>
+    <p class="sub">Edit the fields, or click any text on the certificate.</p>
+
+    <div class="group">
+      <label>Design</label>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="group">
+      <label>School</label>
+      <div class="field"><label for="in-schoolName">School / organisation name</label><input id="in-schoolName" value="श्री सरस्वती माध्यमिक विद्यालय"></div>
+      <div class="field"><label for="in-schoolAddr">Address line</label><input id="in-schoolAddr" value="तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८"></div>
+    </div>
+
+    <div class="group">
+      <label>Certificate text</label>
+      <div class="field"><label for="in-title">Heading</label><input id="in-title" value="प्रशंसा पत्र"></div>
+      <div class="field"><label for="in-subtitle">English subtitle</label><input id="in-subtitle" value="CERTIFICATE OF APPRECIATION"></div>
+      <div class="field"><label for="in-intro">Intro line</label><input id="in-intro" value="यस विद्यालयको तर्फबाट"></div>
+      <div class="two">
+        <div class="field"><label for="in-prefix">Prefix</label><input id="in-prefix" value="सुश्री"></div>
+        <div class="field"><label for="in-name">Recipient name</label><input id="in-name" value="................"></div>
+      </div>
+      <div class="field"><label for="in-body">Reason / achievement</label><textarea id="in-body">विद्यालयको अतिरिक्त क्रियाकलापमा पुर्‍याउनुभएको अमूल्य योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।</textarea></div>
+      <div class="field"><label for="in-wish">Closing wish</label><input id="in-wish" value="तपाईंको उज्ज्वल भविष्यको कामना गर्दछौं।"></div>
+    </div>
+
+    <div class="group">
+      <label>Date &amp; signatures</label>
+      <div class="two">
+        <div class="field"><label for="in-refLbl">Ref label</label><input id="in-refLbl" value="पत्र संख्या"></div>
+        <div class="field"><label for="in-ref">Ref number</label><input id="in-ref" value="०८३/०५४"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="in-dateLbl">Date label</label><input id="in-dateLbl" value="मिति"></div>
+        <div class="field"><label for="in-date">Date</label><input id="in-date" value="२०८३/०८/१२"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="in-sign1Name">Signature 1 name</label><input id="in-sign1Name" value="टेकबहादुर ओली"></div>
+        <div class="field"><label for="in-sign1Role">Signature 1 title</label><input id="in-sign1Role" value="प्रधानाध्यापक"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="in-sign2Name">Signature 2 name</label><input id="in-sign2Name" value="गीता चौधरी"></div>
+        <div class="field"><label for="in-sign2Role">Signature 2 title</label><input id="in-sign2Role" value="अध्यक्ष, विद्यालय व्यवस्थापन समिति"></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Text colour</label>
+      <div class="colors">
+        <label class="color-field" for="in-headingColor"><span>Heading</span><input type="color" id="in-headingColor" value="#a31235"></label>
+        <label class="color-field" for="in-textColor"><span>Body text</span><input type="color" id="in-textColor" value="#2f2320"></label>
+        <label class="color-field" for="in-accentColor"><span>Frame / accent</span><input type="color" id="in-accentColor" value="#b3123c"></label>
+        <label class="color-field" for="in-accent2Color"><span>Gold / detail</span><input type="color" id="in-accent2Color" value="#c9962e"></label>
+      </div>
+      <p class="note">Changes apply instantly — including the frame, ornaments and seal. Switching design restores that design's palette.</p>
+    </div>
+
+    <div class="group">
+      <label>School logo</label>
+      <div class="logo-row">
+        <input type="file" id="logoInput" accept="image/*">
+        <button class="btn" id="removeLogo" type="button">Remove</button>
+      </div>
+      <p class="note">PNG with transparent background works best. You can also click the logo circle on the certificate.</p>
+    </div>
+
+    <div class="group">
+      <div class="btn-row">
+        <button class="btn primary full" id="downloadPng" type="button">Download PNG (HD)</button>
+        <button class="btn primary full" id="downloadPdf" type="button">Download PDF</button>
+        <button class="btn full" id="reset" type="button">Reset text</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <iframe id="frame" src="prashansa-1-gurans.html" title="Certificate preview"></iframe>
+    </div>
+    <p class="hint">Tip: <b>click any text on the certificate</b> to edit it directly.</p>
+    <span class="badge">Export: 2100 × 1500 px · PNG &amp; PDF</span>
+  </section>
+</main>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+  const themes = [
+    { id: "prashansa-1-gurans",   name: "गुराँस — Crimson & Gold",      head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
+      body: "विद्यालयको अतिरिक्त क्रियाकलापमा पुर्‍याउनुभएको अमूल्य योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्यको कामना गर्दछौं।" },
+    { id: "prashansa-2-himal",    name: "हिमाल — Deep Blue & Snow",      head: "#0d3b73", ink: "#22303f", accent: "#0f4c81", accent2: "#c79a3a",
+      body: "विद्यालयको वार्षिक खेलकुद प्रतियोगितामा उत्कृष्ट प्रदर्शन गरी विद्यालयको गौरव बढाउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्य र सफलताको हार्दिक कामना गर्दछौं।" },
+    { id: "prashansa-3-pagoda",   name: "पगोडा — Heritage Ivory",        head: "#8f3418", ink: "#3a2a1e", accent: "#9c3b1e", accent2: "#b8862f",
+      body: "यस विद्यालयमा लामो समयदेखि इमानदारीपूर्वक सेवा गरी शिक्षण क्षेत्रमा पुर्‍याउनुभएको अमूल्य योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
+      wish: "तपाईंको सुस्वास्थ्य, दीर्घायु र सुखमय जीवनको कामना गर्दछौं।" },
+    { id: "prashansa-4-lalmohar", name: "लालमोहर — Forest Green & Gold", head: "#1f5136", ink: "#2b2b25", accent: "#1f5136", accent2: "#b8912f",
+      body: "विद्यालयको अनुशासन, स्वच्छता र पठन संस्कृतिलाई उच्च बनाउन पुर्‍याउनुभएको उल्लेखनीय योगदानको कदरस्वरूप यो प्रशंसा पत्र प्रदान गरिएको छ।",
+      wish: "तपाईंको उज्ज्वल भविष्यको कामना गर्दछौं।" },
+    { id: "prashansa-5-modern",   name: "आधुनिक — Crimson & Blue",       head: "#0b2f6b", ink: "#232a35", accent: "#d81b3f", accent2: "#0b2f6b",
+      body: "विद्यालयको प्रतिनिधित्व गर्दै जिल्लास्तरीय विज्ञान प्रदर्शनीमा प्रथम स्थान हासिल गर्नुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।",
+      wish: "तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको कामना गर्दछौं।" }
+  ];
+
+  const params = new URLSearchParams(location.search);
+  const startTheme = themes.some(t => t.id === params.get("theme")) ? params.get("theme") : themes[0].id;
+  const startObj = themes.find(t => t.id === startTheme) || themes[0];
+
+  const state = {
+    theme: startTheme,
+    schoolName: "श्री सरस्वती माध्यमिक विद्यालय",
+    schoolAddr: "तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८",
+    title: "प्रशंसा पत्र",
+    subtitle: "CERTIFICATE OF APPRECIATION",
+    intro: "यस विद्यालयको तर्फबाट",
+    prefix: "सुश्री",
+    name: "................",
+    body: startObj.body,
+    wish: startObj.wish,
+    refLbl: "पत्र संख्या",
+    ref: "०८३/०५४",
+    dateLbl: "मिति",
+    date: "२०८३/०८/१२",
+    sign1Name: "टेकबहादुर ओली",
+    sign1Role: "प्रधानाध्यापक",
+    sign2Name: "गीता चौधरी",
+    sign2Role: "अध्यक्ष, विद्यालय व्यवस्थापन समिति",
+    headingColor: startObj.head,
+    textColor: startObj.ink,
+    accentColor: startObj.accent,
+    accent2Color: startObj.accent2,
+    logo: null,
+    bodyEdited: false
+  };
+
+  const TEXT_KEYS = ["schoolName", "schoolAddr", "title", "subtitle", "intro", "prefix", "name", "body", "wish", "refLbl", "ref", "dateLbl", "date", "sign1Name", "sign1Role", "sign2Name", "sign2Role"];
+  const COLOR_KEYS = ["headingColor", "textColor", "accentColor", "accent2Color"];
+
+  const SEL = {
+    schoolName: ".school-name",
+    schoolAddr: ".school-addr",
+    title: "h1",
+    subtitle: ".subtitle",
+    intro: ".intro",
+    prefix: ".recipient .prefix",
+    name: ".recipient .name",
+    body: ".body",
+    wish: ".wish",
+    refLbl: ".meta .ref .lbl",
+    ref: ".meta .ref .val",
+    dateLbl: ".meta .date .lbl",
+    date: ".meta .date .val",
+    sign1Name: ".sign.s1 .sign-name",
+    sign1Role: ".sign.s1 .sign-role",
+    sign2Name: ".sign.s2 .sign-name",
+    sign2Role: ".sign.s2 .sign-role"
+  };
+
+  const frame = document.getElementById("frame");
+  const stage = document.getElementById("stage");
+  let defaultLogoHTML = "";
+
+  function getEl(doc, key) {
+    if (!doc) return null;
+    return doc.querySelector(SEL[key]);
+  }
+
+  function scaleFrame() {
+    const s = stage.clientWidth / 2100;
+    frame.style.transform = "scale(" + s + ")";
+  }
+
+  function applyColours(doc) {
+    if (!doc) return;
+    const cert = doc.querySelector(".cert");
+    if (!cert) return;
+    cert.style.setProperty("--head", state.headingColor);
+    cert.style.setProperty("--ink", state.textColor);
+    cert.style.setProperty("--accent", state.accentColor);
+    cert.style.setProperty("--accent2", state.accent2Color);
+    doc.querySelectorAll(".cert svg[data-themed]").forEach(svg => {
+      svg.style.color = state.accentColor;
+      svg.style.setProperty("--c2", state.accent2Color);
+    });
+  }
+
+  function renderLogo(doc) {
+    if (!doc) return;
+    const logo = doc.querySelector(".logo");
+    if (!logo) return;
+    logo.innerHTML = state.logo
+      ? '<img src="' + state.logo + '" alt="School logo">'
+      : defaultLogoHTML;
+    logo.style.cursor = "pointer";
+    logo.title = "Click to upload a logo";
+  }
+
+  function applyState(doc) {
+    if (!doc) return;
+    TEXT_KEYS.forEach(k => {
+      const el = getEl(doc, k);
+      if (el) el.textContent = state[k];
+    });
+    applyColours(doc);
+    renderLogo(doc);
+  }
+
+  function bindEditable(doc) {
+    if (!doc) return;
+    TEXT_KEYS.forEach(k => {
+      const el = getEl(doc, k);
+      if (!el) return;
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "false");
+      el.addEventListener("input", () => {
+        state[k] = el.innerText;
+        if (k === "body" || k === "wish") state.bodyEdited = true;
+        const inp = document.getElementById("in-" + k);
+        if (inp) inp.value = el.innerText;
+      });
+    });
+    const logo = doc.querySelector(".logo");
+    if (logo) {
+      logo.style.cursor = "pointer";
+      logo.title = "Click to upload a logo";
+      logo.addEventListener("click", () => document.getElementById("logoInput").click());
+    }
+    const style = doc.createElement("style");
+    style.textContent = `
+      [contenteditable]:hover { outline: 2px dashed rgba(201,162,74,.55); outline-offset: 5px; cursor: text; }
+      [contenteditable]:focus { outline: 2px solid #c9a24a; outline-offset: 5px; }
+      .logo:hover { outline: 2px dashed rgba(201,162,74,.65); outline-offset: 6px; }
+    `;
+    doc.head.appendChild(style);
+  }
+
+  function initFrame() {
+    const doc = frame.contentDocument;
+    if (!doc || doc.readyState !== "complete" || doc.__certInit) return;
+    doc.__certInit = true;
+    scaleFrame();
+    const logo = doc.querySelector(".logo");
+    defaultLogoHTML = logo ? logo.innerHTML : "";
+    applyState(doc);
+    bindEditable(doc);
+    setTimeout(scaleFrame, 250);
+  }
+
+  frame.addEventListener("load", initFrame);
+  initFrame();
+  window.addEventListener("resize", scaleFrame);
+
+  // design buttons
+  const themesEl = document.getElementById("themes");
+  themes.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "theme" + (t.id === state.theme ? " active" : "");
+    b.dataset.id = t.id;
+    b.innerHTML = '<span class="swatch" style="background:linear-gradient(145deg,' + t.head + ',' + t.accent + ' 55%,' + t.accent2 + ')"></span><span>' + t.name + '</span>';
+    b.addEventListener("click", () => {
+      state.theme = t.id;
+      document.querySelectorAll(".theme").forEach(x => x.classList.toggle("active", x.dataset.id === t.id));
+      if (!state.bodyEdited) {
+        state.body = t.body;
+        state.wish = t.wish;
+        document.getElementById("in-body").value = t.body;
+        document.getElementById("in-wish").value = t.wish;
+      }
+      state.headingColor = t.head;
+      state.textColor = t.ink;
+      state.accentColor = t.accent;
+      state.accent2Color = t.accent2;
+      syncColourInputs();
+      frame.src = t.id + ".html";
+    });
+    themesEl.appendChild(b);
+  });
+
+  // text inputs
+  TEXT_KEYS.forEach(k => {
+    const inp = document.getElementById("in-" + k);
+    if (!inp) return;
+    inp.value = state[k];
+    inp.addEventListener("input", () => {
+      state[k] = inp.value;
+      if (k === "body" || k === "wish") state.bodyEdited = true;
+      const el = getEl(frame.contentDocument, k);
+      if (el) el.textContent = inp.value;
+    });
+  });
+
+  function syncColourInputs() {
+    COLOR_KEYS.forEach(k => {
+      const inp = document.getElementById("in-" + k);
+      if (inp) inp.value = state[k];
+    });
+  }
+  COLOR_KEYS.forEach(k => {
+    document.getElementById("in-" + k).addEventListener("input", e => {
+      state[k] = e.target.value;
+      applyColours(frame.contentDocument);
+    });
+  });
+  syncColourInputs();
+
+  // logo
+  document.getElementById("logoInput").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      state.logo = r.result;
+      renderLogo(frame.contentDocument);
+    };
+    r.readAsDataURL(f);
+  });
+  document.getElementById("removeLogo").addEventListener("click", () => {
+    state.logo = null;
+    document.getElementById("logoInput").value = "";
+    renderLogo(frame.contentDocument);
+  });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    const t = themes.find(x => x.id === state.theme) || themes[0];
+    Object.assign(state, {
+      schoolName: "श्री सरस्वती माध्यमिक विद्यालय",
+      schoolAddr: "तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८",
+      title: "प्रशंसा पत्र",
+      subtitle: "CERTIFICATE OF APPRECIATION",
+      intro: "यस विद्यालयको तर्फबाट",
+      prefix: "सुश्री",
+      name: "................",
+      body: t.body,
+      wish: t.wish,
+      refLbl: "पत्र संख्या",
+      ref: "०८३/०५४",
+      dateLbl: "मिति",
+      date: "२०८३/०८/१२",
+      sign1Name: "टेकबहादुर ओली",
+      sign1Role: "प्रधानाध्यापक",
+      sign2Name: "गीता चौधरी",
+      sign2Role: "अध्यक्ष, विद्यालय व्यवस्थापन समिति",
+      headingColor: t.head,
+      textColor: t.ink,
+      accentColor: t.accent,
+      accent2Color: t.accent2,
+      logo: null,
+      bodyEdited: false
+    });
+    TEXT_KEYS.forEach(k => {
+      const inp = document.getElementById("in-" + k);
+      if (inp) inp.value = state[k];
+    });
+    document.getElementById("logoInput").value = "";
+    syncColourInputs();
+    applyState(frame.contentDocument);
+  });
+
+  function buildSvg() {
+    const doc = frame.contentDocument;
+    const cert = doc.querySelector(".cert");
+    const clone = cert.cloneNode(true);
+    const tex = clone.querySelector(".texture");
+    if (tex) tex.remove();
+    clone.querySelectorAll("svg").forEach(s => s.setAttribute("xmlns", "http://www.w3.org/2000/svg"));
+    const ser = new XMLSerializer();
+    const styles = [...doc.querySelectorAll("style")].map(s => ser.serializeToString(s)).join("\n");
+    const wrapper = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+    wrapper.setAttribute("style", "width:2100px;height:1500px;overflow:hidden");
+    wrapper.appendChild(clone);
+    const html = ser.serializeToString(wrapper);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1500"><foreignObject x="0" y="0" width="2100" height="1500">${styles}${html}</foreignObject></svg>`;
+  }
+
+  async function renderCanvas() {
+    const svg = buildSvg();
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = 2100;
+    canvas.height = 1500;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    return canvas;
+  }
+
+  async function withButton(btn, label, fn) {
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = label;
+    try { await fn(); }
+    catch (err) { alert("Export failed: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = old; }
+  }
+
+  document.getElementById("downloadPng").addEventListener("click", function () {
+    withButton(this, "Rendering…", async () => {
+      const canvas = await renderCanvas();
+      const a = document.createElement("a");
+      a.download = "prashansa-patra.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+  });
+
+  document.getElementById("downloadPdf").addEventListener("click", function () {
+    withButton(this, "Rendering…", async () => {
+      const canvas = await renderCanvas();
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [2100, 1500], hotfixes: ["px_scaling"] });
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 2100, 1500);
+      const blob = pdf.output("blob");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "prashansa-patra.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    });
+  });
+
+  if (state.theme !== themes[0].id) frame.src = state.theme + ".html";
+</script>
+</body>
+</html>

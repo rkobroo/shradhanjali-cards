@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<title>आधुनिक — Nepal Crimson & Blue</title>
+<style>
+@page { size: 2100px 1500px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 2100px; height: 1500px; overflow: hidden; }
+.cert {
+  position: relative; width: 2100px; height: 1500px; overflow: hidden;
+  background: 
+    radial-gradient(ellipse at 50% 34%, rgba(11,47,107,0.07) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(150deg, #ffffff 0%, #f6f8fc 100%);
+  font-family: 'Nirmala UI','Mangal',sans-serif;
+  color: var(--ink);
+  --head: #0b2f6b; --ink: #232a35; --accent: #d81b3f; --accent2: #0b2f6b;
+}
+.texture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.035; mix-blend-mode: multiply; pointer-events: none; z-index: 4; }
+@media print { .texture { display: none !important; } }
+
+
+    .frame{position:absolute;inset:34px;border:1px solid #dde5f2;z-index:1;}
+    .frame:before{content:"";position:absolute;inset:10px;border:1px solid #eef2f9;}
+    .edgebar{position:absolute;left:0;right:0;height:12px;z-index:2;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 46%,var(--accent2) 46%,var(--accent2) 100%);}
+    .edgebar.top{top:0;}
+    .edgebar.bottom{bottom:0;transform:scaleX(-1);}
+    .corner{position:absolute;width:300px;height:300px;z-index:1;pointer-events:none;opacity:.9;}
+    .corner.tl{top:0;left:0;}
+    .corner.tr{top:0;right:0;transform:scaleX(-1);}
+    .corner-svg{width:100%;height:100%;display:block;}
+
+.content {
+  position: absolute; inset: 66px 126px 58px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  z-index: 5;
+}
+.head { display: flex; flex-direction: column; align-items: center; }
+.logo {
+  width: 136px; height: 136px; border-radius: 50%;
+  border: 2.5px dashed var(--accent);
+  background: rgba(255,255,255,.72);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; flex: 0 0 auto;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.55), 0 0 0 7px var(--accent2);
+}
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo-ph { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.logo-ph b { font-family: 'Segoe UI', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--accent); line-height: 1; }
+.logo-ph small { font-size: 12px; letter-spacing: .5px; color: var(--accent); opacity: .8; }
+.school-name {
+  margin-top: 14px; font-family: 'Nirmala UI','Mangal',sans-serif; font-weight: 700;
+  font-size: 58px; line-height: 1.12; color: var(--head); letter-spacing: .5px;
+}
+.school-addr { margin-top: 6px; font-size: 24px; letter-spacing: .8px; opacity: .82; }
+
+.title-wrap {
+  margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%;
+}
+.orn-rule { width: 150px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.title-motif { width: 30px; height: 30px; flex: 0 0 auto; }
+h1 {
+  margin: 0; font-family: 'Nirmala UI','Mangal',sans-serif; font-weight: 700;
+  font-size: 140px; line-height: 1.04; letter-spacing: 4px;
+  color: var(--head);
+  text-shadow: 0 2px 0 rgba(255,255,255,.6), 0 0 34px rgba(11,47,107,0.28);
+}
+.subtitle {
+  margin-top: 2px; font-family: 'Segoe UI', sans-serif; font-size: 20px;
+  letter-spacing: 9px; color: var(--accent); font-weight: 600; padding-left: 9px;
+}
+
+.scroll {
+  flex: 1; width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding-top: 4px;
+}
+.intro { font-size: 29px; letter-spacing: .6px; opacity: .9; }
+.recipient {
+  margin-top: 8px; display: flex; align-items: baseline; justify-content: center; gap: 18px;
+  font-family: 'Nirmala UI','Mangal',sans-serif; font-size: 74px; line-height: 1.24; color: var(--ink);
+}
+.recipient .prefix { font-size: 64px; font-weight: 600; color: var(--accent); }
+.recipient .name { font-weight: 700; border-bottom: 3px dotted var(--accent); padding: 0 46px 6px; min-width: 360px; }
+.body { margin: 20px 0 0; font-size: 37px; line-height: 1.72; max-width: 1560px; text-wrap: pretty; }
+.wish { margin: 12px 0 0; font-size: 32px; letter-spacing: .3px; opacity: .95; }
+
+.foot { width: 100%; }
+.meta { display: flex; justify-content: space-between; align-items: flex-end; margin: 0 4px 6px; font-size: 25px; }
+.meta .lbl { display: block; font-size: 19px; letter-spacing: 2.5px; color: var(--accent); margin-bottom: 3px; }
+.meta .val { font-weight: 600; font-size: 27px; }
+.meta .date { text-align: right; }
+.signs { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+.sign { width: 486px; }
+.sign.s1 { text-align: left; }
+.sign.s2 { text-align: right; }
+.sign-line { border-top: 2px dashed var(--accent); width: 344px; margin: 46px 0 8px; }
+.sign.s2 .sign-line { margin-left: auto; }
+.sign-name { font-size: 29px; font-weight: 700; }
+.sign-role { margin-top: 2px; font-size: 22px; letter-spacing: .4px; opacity: .85; }
+.seal {
+  width: 146px; height: 146px; border: 3px double var(--accent); border-radius: 50%;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--accent); transform: rotate(-7deg); opacity: .88; flex: 0 0 auto;
+}
+.seal:before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed var(--accent); border-radius: 50%; }
+.seal .st { font-size: 18px; letter-spacing: .8px; }
+.seal .sm { font-size: 24px; font-weight: 700; letter-spacing: 2px; margin-top: 1px; }
+.seal .star { font-size: 17px; color: var(--accent2); margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="cert">
+  <svg class="texture" xmlns="http://www.w3.org/2000/svg"><filter id="noise5"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#noise5)"/></svg>
+  <div class="frame"></div>
+  <div class="edgebar top"></div><div class="edgebar bottom"></div>
+  
+  <div class="corner tl">
+    <svg class="corner-svg" data-themed viewBox="0 0 300 300" style="color:#d81b3f;--c2:#0b2f6b">
+      <g >
+        <path d="M0 34 L266 300" stroke="currentColor" stroke-width="16" opacity="0.95"/>
+        <path d="M0 84 L216 300" stroke="currentColor" stroke-width="7" opacity="0.55"/>
+        <path d="M0 122 L178 300" stroke="var(--c2)" stroke-width="4" opacity="0.8"/>
+        <circle cx="24" cy="24" r="12" fill="var(--c2)"/>
+        <circle cx="24" cy="24" r="24" fill="none" stroke="currentColor" stroke-width="3" opacity="0.7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="corner tr">
+    <svg class="corner-svg" data-themed viewBox="0 0 300 300" style="color:#d81b3f;--c2:#0b2f6b">
+      <g transform="scale(-1,1) translate(-300,0)">
+        <path d="M0 34 L266 300" stroke="currentColor" stroke-width="16" opacity="0.95"/>
+        <path d="M0 84 L216 300" stroke="currentColor" stroke-width="7" opacity="0.55"/>
+        <path d="M0 122 L178 300" stroke="var(--c2)" stroke-width="4" opacity="0.8"/>
+        <circle cx="24" cy="24" r="12" fill="var(--c2)"/>
+        <circle cx="24" cy="24" r="24" fill="none" stroke="currentColor" stroke-width="3" opacity="0.7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="content">
+    <div class="head">
+      <div class="logo"><div class="logo-ph"><b>LOGO</b><small>विद्यालयको लोगो</small></div></div>
+      <div class="school-name">श्री सरस्वती माध्यमिक विद्यालय</div>
+      <div class="school-addr">तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८</div>
+    </div>
+
+    <div class="title-wrap">
+      <span class="orn-rule"></span>
+      <svg class="title-motif" data-themed viewBox="0 0 60 60" style="color:#d81b3f;--c2:#0b2f6b"><path d="M30 5 C34.5 19 41 25.5 55 30 C41 34.5 34.5 41 30 55 C25.5 41 19 34.5 5 30 C19 25.5 25.5 19 30 5 Z" fill="currentColor" opacity="0.92"/><circle cx="30" cy="30" r="5.4" fill="var(--c2)"/></svg>
+      <h1>प्रशंसा पत्र</h1>
+      <svg class="title-motif" data-themed viewBox="0 0 60 60" style="color:#d81b3f;--c2:#0b2f6b"><path d="M30 5 C34.5 19 41 25.5 55 30 C41 34.5 34.5 41 30 55 C25.5 41 19 34.5 5 30 C19 25.5 25.5 19 30 5 Z" fill="currentColor" opacity="0.92"/><circle cx="30" cy="30" r="5.4" fill="var(--c2)"/></svg>
+      <span class="orn-rule"></span>
+    </div>
+    <div class="subtitle">CERTIFICATE OF APPRECIATION</div>
+
+    <div class="scroll">
+      <div class="intro">यस विद्यालयको तर्फबाट</div>
+      <div class="recipient"><span class="prefix">सुश्री</span><span class="name">................</span></div>
+      <p class="body">विद्यालयको प्रतिनिधित्व गर्दै जिल्लास्तरीय विज्ञान प्रदर्शनीमा प्रथम स्थान हासिल गर्नुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।</p>
+      <p class="wish">तपाईंको निरन्तर प्रगति र उज्ज्वल भविष्यको कामना गर्दछौं।</p>
+    </div>
+
+    <div class="foot">
+      <div class="meta">
+        <div class="ref"><span class="lbl">पत्र संख्या</span><span class="val">०८३/०५४</span></div>
+        <div class="date"><span class="lbl">मिति</span><span class="val">२०८३/०८/१२</span></div>
+      </div>
+      <div class="signs">
+        <div class="sign s1">
+          <div class="sign-line"></div>
+          <div class="sign-name">अनिता श्रेष्ठ</div>
+          <div class="sign-role">प्रधानाध्यापक</div>
+        </div>
+        <div class="seal"><span class="star">✦</span><span class="st">विद्यालयको</span><span class="sm">छाप</span></div>
+        <div class="sign s2">
+          <div class="sign-line"></div>
+          <div class="sign-name">रामकुमार महतो</div>
+          <div class="sign-role">विज्ञान शिक्षक</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

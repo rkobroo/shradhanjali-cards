@@ -3,8 +3,10 @@
 
 ## Live demo
 
-- Gallery: https://rkobroo.github.io/shradhanjali-cards/
-- Editor: https://rkobroo.github.io/shradhanjali-cards/editor.html
+- Gallery (memorial cards): https://rkobroo.github.io/shradhanjali-cards/
+- Editor (memorial cards): https://rkobroo.github.io/shradhanjali-cards/editor.html
+- Gallery (प्रशंसा पत्र certificates): https://rkobroo.github.io/shradhanjali-cards/certificates.html
+- Editor (certificates): https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html
 
 
 Free, original memorial-card designs inspired by the classic layout.
@@ -18,13 +20,35 @@ All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
 | 4 | Navy | Dark navy + gold art-deco stepped corners, rectangle photo |
 | 5 | Blush | Blush + rose-gold dotted scallop, garland, Utsaah serif |
 
+## प्रशंसा पत्र — certificates of appreciation
+
+Five more original templates, **2100 × 1500 px** (landscape), for schools, clubs and organisations.
+
+| # | Design | Look |
+|---|--------|------|
+| 1 | Crimson Rhododendron (गुराँस) | Crimson + gold double frame, rhododendron-and-leaf corner art, Kokila heading |
+| 2 | Himalayan Blue (हिमाल) | Navy frame with corner ticks, snow-peak skyline, Nirmala UI heading |
+| 3 | Heritage Pagoda (पगोडा) | Ivory + terracotta double frame, mandala-arc corners, Aparajita heading |
+| 4 | Lal Mohar Green (लालमोहर) | Forest green + gold official frame, gold rosettes, Kokila heading |
+| 5 | Modern Nepal (आधुनिक) | Clean white frame, crimson/blue edge bars, diagonal corners, Nirmala UI |
+
+Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, citation paragraph, wishes, letter number, B.S. date, two signature blocks and a school seal.
+
 ## Files
 - `nepali-*.png` — high-res image (1500×2100)
 - `nepali-*.pdf` — vector PDF, same size
 - `nepali-*.html` — editable source
-- `generate.js` — rebuilds the 5 HTML files
-- `render.ps1` — re-renders PNG + PDF after editing
-- `preview.html` — contact sheet of all designs
+- `prashansa-*.png` — certificate image (2100×1500)
+- `prashansa-*.pdf` — certificate PDF (landscape)
+- `prashansa-*.html` — editable certificate source
+- `generate.js` — rebuilds the 5 card HTML files
+- `generate-certificates.js` — rebuilds the 5 certificate HTML files
+- `render.ps1` — re-renders card PNG + PDF after editing
+- `render-certificates.ps1` — re-renders certificate PNG + PDF after editing
+- `certificates.html` — certificate gallery
+- `certificate-editor.html` — certificate editor
+- `prashansa-patra-certificates.zip` — all 5 certificates (PNG + PDF + HTML + generators)
+- `preview.html` — contact sheet of all card designs
 
 ## How to edit
 1. Open the `.html` file in Notepad or VS Code.
@@ -48,6 +72,18 @@ The editor also lets you:
 - upload a photo (or remove it to get the placeholder silhouette)
 - click any text on the card to edit it directly
 - download a print-ready **1500 × 2100 px** PNG or PDF
+
+## Certificate editor
+
+Open https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html (or run `certificate-editor.html` locally next to the `prashansa-*.html` files).
+
+- switch between the five designs — each keeps its own frame, ornaments and palette
+- edit the school name, address, heading, subtitle, intro, recipient, citation, wish, letter number, date and both signatures
+- **upload a school logo** (PNG with transparency works best) or click the logo circle; remove it with one button
+- change **heading**, **body**, **frame/accent** and **gold/detail** colours live
+- download a **2100 × 1500 px PNG** or a landscape **PDF**
+
+Exports are rendered with the browser's own layout engine, so Devanagari conjuncts and matras stay intact.
 
 ## Nepali phrases used
 - **श्रद्धाञ्जली** — tribute / homage

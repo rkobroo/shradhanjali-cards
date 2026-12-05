@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<title>हिमाल — Deep Blue & Snow</title>
+<style>
+@page { size: 2100px 1500px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 2100px; height: 1500px; overflow: hidden; }
+.cert {
+  position: relative; width: 2100px; height: 1500px; overflow: hidden;
+  background: 
+    radial-gradient(ellipse at 50% 34%, rgba(199,154,58,0.07) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(150deg, #ffffff 0%, #eef6fc 100%);
+  font-family: 'Mangal','Nirmala UI',serif;
+  color: var(--ink);
+  --head: #0d3b73; --ink: #22303f; --accent: #0f4c81; --accent2: #c79a3a;
+}
+.texture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.035; mix-blend-mode: multiply; pointer-events: none; z-index: 4; }
+@media print { .texture { display: none !important; } }
+
+
+    .frame{position:absolute;inset:40px;border:2px solid var(--accent);z-index:1;}
+    .frame:before{content:"";position:absolute;inset:12px;border:1px solid var(--accent2);}
+    .frame:after{content:"";position:absolute;inset:22px;border:4px double var(--accent);opacity:.22;}
+    .tick{position:absolute;width:64px;height:64px;border-top:3px solid var(--accent2);border-left:3px solid var(--accent2);z-index:2;}
+    .tick.tl{top:58px;left:58px;}
+    .tick.tr{top:58px;right:58px;transform:scaleX(-1);}
+    .tick.bl{bottom:58px;left:58px;transform:scaleY(-1);}
+    .tick.br{bottom:58px;right:58px;transform:scale(-1,-1);}
+    .peaks{position:absolute;left:0;right:0;bottom:0;width:100%;height:300px;z-index:1;}
+    .footer-fade{position:absolute;left:42px;right:42px;bottom:42px;height:268px;z-index:2;pointer-events:none;
+      background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 58%,rgba(255,255,255,.94) 100%);}
+
+.content {
+  position: absolute; inset: 66px 126px 58px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  z-index: 5;
+}
+.head { display: flex; flex-direction: column; align-items: center; }
+.logo {
+  width: 136px; height: 136px; border-radius: 50%;
+  border: 2.5px dashed var(--accent);
+  background: rgba(255,255,255,.72);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; flex: 0 0 auto;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.55), 0 0 0 7px var(--accent2);
+}
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo-ph { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.logo-ph b { font-family: 'Segoe UI', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--accent); line-height: 1; }
+.logo-ph small { font-size: 12px; letter-spacing: .5px; color: var(--accent); opacity: .8; }
+.school-name {
+  margin-top: 14px; font-family: 'Nirmala UI','Mangal',sans-serif; font-weight: 700;
+  font-size: 58px; line-height: 1.12; color: var(--head); letter-spacing: .5px;
+}
+.school-addr { margin-top: 6px; font-size: 24px; letter-spacing: .8px; opacity: .82; }
+
+.title-wrap {
+  margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%;
+}
+.orn-rule { width: 150px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.title-motif { width: 30px; height: 30px; flex: 0 0 auto; }
+h1 {
+  margin: 0; font-family: 'Nirmala UI','Mangal',sans-serif; font-weight: 700;
+  font-size: 142px; line-height: 1.04; letter-spacing: 3px;
+  color: var(--head);
+  text-shadow: 0 2px 0 rgba(255,255,255,.6), 0 0 34px rgba(199,154,58,0.28);
+}
+.subtitle {
+  margin-top: 2px; font-family: 'Segoe UI', sans-serif; font-size: 20px;
+  letter-spacing: 9px; color: var(--accent); font-weight: 600; padding-left: 9px;
+}
+
+.scroll {
+  flex: 1; width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding-top: 4px;
+}
+.intro { font-size: 29px; letter-spacing: .6px; opacity: .9; }
+.recipient {
+  margin-top: 8px; display: flex; align-items: baseline; justify-content: center; gap: 18px;
+  font-family: 'Nirmala UI','Mangal',sans-serif; font-size: 76px; line-height: 1.24; color: var(--ink);
+}
+.recipient .prefix { font-size: 66px; font-weight: 600; color: var(--accent); }
+.recipient .name { font-weight: 700; border-bottom: 3px dotted var(--accent); padding: 0 46px 6px; min-width: 360px; }
+.body { margin: 20px 0 0; font-size: 37px; line-height: 1.72; max-width: 1560px; text-wrap: pretty; }
+.wish { margin: 12px 0 0; font-size: 32px; letter-spacing: .3px; opacity: .95; }
+
+.foot { width: 100%; }
+.meta { display: flex; justify-content: space-between; align-items: flex-end; margin: 0 4px 6px; font-size: 25px; }
+.meta .lbl { display: block; font-size: 19px; letter-spacing: 2.5px; color: var(--accent); margin-bottom: 3px; }
+.meta .val { font-weight: 600; font-size: 27px; }
+.meta .date { text-align: right; }
+.signs { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+.sign { width: 486px; }
+.sign.s1 { text-align: left; }
+.sign.s2 { text-align: right; }
+.sign-line { border-top: 2px dashed var(--accent); width: 344px; margin: 46px 0 8px; }
+.sign.s2 .sign-line { margin-left: auto; }
+.sign-name { font-size: 29px; font-weight: 700; }
+.sign-role { margin-top: 2px; font-size: 22px; letter-spacing: .4px; opacity: .85; }
+.seal {
+  width: 146px; height: 146px; border: 3px double var(--accent); border-radius: 50%;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--accent); transform: rotate(-7deg); opacity: .88; flex: 0 0 auto;
+}
+.seal:before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed var(--accent); border-radius: 50%; }
+.seal .st { font-size: 18px; letter-spacing: .8px; }
+.seal .sm { font-size: 24px; font-weight: 700; letter-spacing: 2px; margin-top: 1px; }
+.seal .star { font-size: 17px; color: var(--accent2); margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="cert">
+  <svg class="texture" xmlns="http://www.w3.org/2000/svg"><filter id="noise2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#noise2)"/></svg>
+  <div class="frame"></div>
+  
+  <svg class="peaks" data-themed viewBox="0 0 2100 330" preserveAspectRatio="none" style="color:#0f4c81;--c2:#c79a3a">
+    <path d="M0 330 L0 214 L210 92 L360 194 L560 62 L760 214 L980 82 L1170 224 L1390 72 L1610 204 L1820 112 L2100 232 L2100 330 Z" fill="currentColor" opacity="0.13"/>
+    <path d="M0 330 L0 272 L240 152 L420 252 L650 142 L880 272 L1100 172 L1330 282 L1560 162 L1790 272 L2010 192 L2100 262 L2100 330 Z" fill="currentColor" opacity="0.19"/>
+    <path d="M560 62 L512 108 L546 100 L560 116 L580 98 L612 110 Z" fill="var(--c2)" opacity="0.55"/>
+    <path d="M980 82 L940 122 L966 115 L980 130 L998 113 L1024 124 Z" fill="var(--c2)" opacity="0.45"/>
+    <path d="M1390 72 L1350 114 L1378 107 L1392 122 L1410 105 L1438 116 Z" fill="var(--c2)" opacity="0.5"/>
+    <path d="M210 92 L182 124 L200 119 L210 130 L223 118 L242 126 Z" fill="var(--c2)" opacity="0.4"/>
+  </svg><div class="footer-fade"></div>
+  <div class="tick tl"></div><div class="tick tr"></div><div class="tick bl"></div><div class="tick br"></div>
+  <div class="content">
+    <div class="head">
+      <div class="logo"><div class="logo-ph"><b>LOGO</b><small>विद्यालयको लोगो</small></div></div>
+      <div class="school-name">श्री सरस्वती माध्यमिक विद्यालय</div>
+      <div class="school-addr">तुलसीपुर–५, दाङ · लुम्बिनी प्रदेश · स्थापना २०१८</div>
+    </div>
+
+    <div class="title-wrap">
+      <span class="orn-rule"></span>
+      <svg class="title-motif" data-themed viewBox="0 0 60 60" style="color:#0f4c81;--c2:#c79a3a"><rect x="18" y="18" width="24" height="24" transform="rotate(45 30 30)" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="25" y="25" width="10" height="10" transform="rotate(45 30 30)" fill="var(--c2)"/></svg>
+      <h1>प्रशंसा पत्र</h1>
+      <svg class="title-motif" data-themed viewBox="0 0 60 60" style="color:#0f4c81;--c2:#c79a3a"><rect x="18" y="18" width="24" height="24" transform="rotate(45 30 30)" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="25" y="25" width="10" height="10" transform="rotate(45 30 30)" fill="var(--c2)"/></svg>
+      <span class="orn-rule"></span>
+    </div>
+    <div class="subtitle">CERTIFICATE OF APPRECIATION</div>
+
+    <div class="scroll">
+      <div class="intro">यस विद्यालयको तर्फबाट</div>
+      <div class="recipient"><span class="prefix">सुश्री</span><span class="name">................</span></div>
+      <p class="body">विद्यालयको वार्षिक खेलकुद प्रतियोगितामा उत्कृष्ट प्रदर्शन गरी विद्यालयको गौरव बढाउनुभएकोमा यो प्रशंसा पत्र प्रदान गरिएको छ।</p>
+      <p class="wish">तपाईंको उज्ज्वल भविष्य र सफलताको हार्दिक कामना गर्दछौं।</p>
+    </div>
+
+    <div class="foot">
+      <div class="meta">
+        <div class="ref"><span class="lbl">पत्र संख्या</span><span class="val">०८३/०५४</span></div>
+        <div class="date"><span class="lbl">मिति</span><span class="val">२०८३/०८/१२</span></div>
+      </div>
+      <div class="signs">
+        <div class="sign s1">
+          <div class="sign-line"></div>
+          <div class="sign-name">सीता राना मगर</div>
+          <div class="sign-role">प्रधानाध्यापक</div>
+        </div>
+        <div class="seal"><span class="star">✦</span><span class="st">विद्यालयको</span><span class="sm">छाप</span></div>
+        <div class="sign s2">
+          <div class="sign-line"></div>
+          <div class="sign-name">कृष्णप्रसाद शर्मा</div>
+          <div class="sign-role">खेलकुद संयोजक</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

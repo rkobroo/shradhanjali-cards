@@ -8,7 +8,10 @@ host.js
 node_modules/
 
 measure.js
-test-editor.js
+test-*.js
 test-*.png
+test-foreign.svg
+out-*
+crop-title.png
 package.json
 package-lock.json
