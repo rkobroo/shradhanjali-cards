@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Certificate editor — प्रशंसा पत्र</title>
 <style>
   :root {
@@ -34,7 +35,7 @@
   .nav-links a:hover { color: var(--gold2); }
 
   .editor { width: min(1440px, 95vw); margin: 26px auto 70px; display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
-  @media (max-width: 980px) { .editor { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .editor { grid-template-columns: 1fr; } .stage-wrap { order: -1; } }
 
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; }
   @media (max-width: 980px) { .panel { position: static; max-height: none; } }
@@ -137,7 +138,7 @@
 <main class="editor">
   <aside class="panel">
     <h2>Customize certificate</h2>
-    <p class="sub">Edit the fields, or click any text on the certificate.</p>
+    <p class="sub">Edit the fields, or tap any text on the certificate to move, resize or retype it.</p>
 
     <div class="group">
       <label>Design</label>
@@ -235,12 +236,13 @@
     <div class="stage" id="stage">
       <iframe id="frame" src="prashansa-1-gurans.html" title="Certificate preview"></iframe>
     </div>
-    <p class="hint">Tip: <b>click any text on the certificate</b> to edit it directly.</p>
+    <p class="hint">Tap text to select · drag to move · corner handles to resize · double-click&nbsp;/&nbsp;✎ to type.</p>
     <span class="badge">Export: A4 landscape (297 × 210 mm) · PNG &amp; PDF</span>
   </section>
 </main>
 
 <script src="jspdf.umd.min.js"></script>
+<script src="canvas-edit.js"></script>
 <script>
   const themes = [
     { id: "prashansa-1-gurans", name: "गुराँस — Crimson & Gold", head: "#a31235", ink: "#2f2320", accent: "#b3123c", accent2: "#c9962e",
@@ -292,7 +294,8 @@
     bodyScale: 110,
     titleScale: 100,
     logo: null,
-    bodyEdited: false
+    bodyEdited: false,
+    layout: {}
   };
 
   const TEXT_KEYS = ["schoolName", "schoolAddr", "title", "subtitle", "intro", "prefix", "name", "body", "wish", "refLbl", "ref", "dateLbl", "date", "sign1Name", "sign1Role", "sign2Name", "sign2Role", "sign3Name", "sign3Role"];
@@ -323,6 +326,16 @@
   const frame = document.getElementById("frame");
   const stage = document.getElementById("stage");
   let defaultLogoHTML = "";
+  let ce = null;
+
+  const ITEM_LABELS = {
+    schoolName: "School name", schoolAddr: "School address", title: "Heading",
+    subtitle: "Subtitle", intro: "Intro line", prefix: "Prefix", name: "Name",
+    body: "Body text", wish: "Closing wish", refLbl: "Ref label", ref: "Ref number",
+    dateLbl: "Date label", date: "Date", sign1Name: "Sign 1 name", sign1Role: "Sign 1 title",
+    sign2Name: "Sign 2 name", sign2Role: "Sign 2 title", sign3Name: "Sign 3 name", sign3Role: "Sign 3 title"
+  };
+  const EDIT_ITEMS = TEXT_KEYS.map(k => ({ key: k, sel: SEL[k], label: ITEM_LABELS[k] }));
 
   function getEl(doc, key) {
     if (!doc) return null;
@@ -377,35 +390,7 @@
     applyColours(doc);
     applySizes(doc);
     renderLogo(doc);
-  }
-
-  function bindEditable(doc) {
-    if (!doc) return;
-    TEXT_KEYS.forEach(k => {
-      const el = getEl(doc, k);
-      if (!el) return;
-      el.setAttribute("contenteditable", "true");
-      el.setAttribute("spellcheck", "false");
-      el.addEventListener("input", () => {
-        state[k] = el.innerText;
-        if (k === "body" || k === "wish") state.bodyEdited = true;
-        const inp = document.getElementById("in-" + k);
-        if (inp) inp.value = el.innerText;
-      });
-    });
-    const logo = doc.querySelector(".logo");
-    if (logo) {
-      logo.style.cursor = "pointer";
-      logo.title = "Click to upload a logo";
-      logo.addEventListener("click", () => document.getElementById("logoInput").click());
-    }
-    const style = doc.createElement("style");
-    style.textContent = `
-      [contenteditable]:hover { outline: 2px dashed rgba(201,162,74,.55); outline-offset: 5px; cursor: text; }
-      [contenteditable]:focus { outline: 2px solid #c9a24a; outline-offset: 5px; }
-      .logo:hover { outline: 2px dashed rgba(201,162,74,.65); outline-offset: 6px; }
-    `;
-    doc.head.appendChild(style);
+    if (ce) ce.reapply();
   }
 
   function initFrame() {
@@ -413,10 +398,29 @@
     if (!doc || doc.readyState !== "complete" || doc.__certInit) return;
     doc.__certInit = true;
     scaleFrame();
+    if (ce) { ce.destroy(); ce = null; }
     const logo = doc.querySelector(".logo");
     defaultLogoHTML = logo ? logo.innerHTML : "";
     applyState(doc);
-    bindEditable(doc);
+    const logoEl = doc.querySelector(".logo");
+    if (logoEl) {
+      logoEl.style.cursor = "pointer";
+      logoEl.title = "Click to upload a logo";
+      logoEl.addEventListener("click", () => document.getElementById("logoInput").click());
+    }
+    ce = CanvasEdit.attach({
+      frame: frame,
+      stage: stage,
+      width: 2100,
+      state: state,
+      items: EDIT_ITEMS,
+      onInput: (k, el) => {
+        state[k] = el.innerText;
+        if (k === "body" || k === "wish") state.bodyEdited = true;
+        const inp = document.getElementById("in-" + k);
+        if (inp) inp.value = el.innerText;
+      }
+    });
     setTimeout(scaleFrame, 250);
   }
 
@@ -495,11 +499,13 @@
     state.bodyScale = Number(e.target.value);
     bodyScaleOut.textContent = state.bodyScale + "%";
     applySizes(frame.contentDocument);
+    if (ce) ce.refreshBase();
   });
   titleScaleEl.addEventListener("input", e => {
     state.titleScale = Number(e.target.value);
     titleScaleOut.textContent = state.titleScale + "%";
     applySizes(frame.contentDocument);
+    if (ce) ce.refreshBase();
   });
   syncSizeControls();
 
@@ -551,6 +557,7 @@
       logo: null,
       bodyEdited: false
     });
+    Object.keys(state.layout).forEach(k => delete state.layout[k]);
     TEXT_KEYS.forEach(k => {
       const inp = document.getElementById("in-" + k);
       if (inp) inp.value = state[k];

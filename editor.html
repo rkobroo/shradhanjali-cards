@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Edit card — श्रद्धाञ्जली</title>
 <style>
   :root {
@@ -34,7 +35,7 @@
   .back:hover { color: var(--gold2); }
 
   .editor { width: min(1280px, 94vw); margin: 26px auto 70px; display: grid; grid-template-columns: 390px 1fr; gap: 30px; align-items: start; }
-  @media (max-width: 920px) { .editor { grid-template-columns: 1fr; } }
+  @media (max-width: 920px) { .editor { grid-template-columns: 1fr; } .stage-wrap { order: -1; } }
 
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: sticky; top: 84px; }
   @media (max-width: 920px) { .panel { position: static; } }
@@ -124,7 +125,7 @@
 <main class="editor">
   <aside class="panel">
     <h2>Customize your card</h2>
-    <p class="sub">Edit the fields, or click any text directly on the card.</p>
+    <p class="sub">Edit the fields, or tap any text on the card to move, resize or retype it.</p>
 
     <div class="group">
       <label>Design</label>
@@ -178,13 +179,14 @@
     <div class="stage" id="stage">
       <iframe id="frame" src="nepali-1-classic.html" title="Card preview"></iframe>
     </div>
-    <p class="hint">Tip: <b>click any text on the card</b> to edit it directly.</p>
+    <p class="hint">Tap text to select · drag to move · corner handles to resize · double-click&nbsp;/&nbsp;✎ to type.</p>
     <span class="badge">Export: A4 portrait (210 × 297 mm) · PNG &amp; PDF</span>
   </section>
 </main>
 
 <script src="html2canvas.min.js"></script>
 <script src="jspdf.umd.min.js"></script>
+<script src="canvas-edit.js"></script>
 <script>
   const themes = [
     { id: "nepali-1-classic", name: "Cream & Gold",      bg: "#fdf8ee", gold: "#c19a45", title: "#1d4e89", ink: "#2c2a26",
@@ -225,12 +227,28 @@
     dateLblColor: "#c19a45",
     dateColor: "#2c2a26",
     photo: null,
-    msgEdited: false
+    msgEdited: false,
+    layout: {}
   };
 
   const frame = document.getElementById("frame");
   const stage = document.getElementById("stage");
   let defaultPhotoHTML = "";
+  let ce = null;
+
+  const EDIT_ITEMS = [
+    { key: "title",  sel: "h1",                   label: "Heading" },
+    { key: "prefix", sel: ".prefix",              label: "Prefix" },
+    { key: "name",   sel: ".name",                label: "Name" },
+    { key: "dobLbl", sel: ".life-date.dob .lbl",  label: "Birth label" },
+    { key: "dob",    sel: ".life-date.dob .val",  label: "Date of birth" },
+    { key: "dodLbl", sel: ".life-date.dod .lbl",  label: "Death label" },
+    { key: "dod",    sel: ".life-date.dod .val",  label: "Date of death" },
+    { key: "msg1",   sel: ".msg", index: 0,        label: "Message 1" },
+    { key: "msg2",   sel: ".msg", index: 1,        label: "Message 2" },
+    { key: "om",     sel: ".om",                  label: "Om shanti" },
+    { key: "family", sel: ".family",              label: "Family line" }
+  ];
 
   const startThemeObj = themes.find(t => t.id === startTheme);
   if (startThemeObj) {
@@ -281,28 +299,7 @@
         ? '<img src="' + state.photo + '" alt="photo" style="width:100%;height:100%;object-fit:cover;display:block">'
         : defaultPhotoHTML;
     }
-  }
-
-  function bindEditable(doc) {
-    if (!doc) return;
-    ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "om", "family", "msg1", "msg2"].forEach(k => {
-      const el = getEl(doc, k);
-      if (!el) return;
-      el.setAttribute("contenteditable", "true");
-      el.setAttribute("spellcheck", "false");
-      el.addEventListener("input", () => {
-        state[k] = el.innerText;
-        if (k === "msg1" || k === "msg2") state.msgEdited = true;
-        const inp = document.getElementById("in-" + k);
-        if (inp) inp.value = el.innerText;
-      });
-    });
-    const style = doc.createElement("style");
-    style.textContent = `
-      [contenteditable]:hover { outline: 2px dashed rgba(201,162,74,.55); outline-offset: 6px; cursor: text; }
-      [contenteditable]:focus { outline: 2px solid #c9a24a; outline-offset: 6px; }
-    `;
-    doc.head.appendChild(style);
+    if (ce) ce.reapply();
   }
 
   function initFrame() {
@@ -310,10 +307,23 @@
     if (!doc || doc.readyState !== "complete" || doc.__shradhaInit) return;
     doc.__shradhaInit = true;
     scaleFrame();
+    if (ce) { ce.destroy(); ce = null; }
     const photo = doc.querySelector(".photo");
     defaultPhotoHTML = photo ? photo.innerHTML : "";
     applyState(doc);
-    bindEditable(doc);
+    ce = CanvasEdit.attach({
+      frame: frame,
+      stage: stage,
+      width: 1500,
+      state: state,
+      items: EDIT_ITEMS,
+      onInput: (k, el) => {
+        state[k] = el.innerText;
+        if (k === "msg1" || k === "msg2") state.msgEdited = true;
+        const inp = document.getElementById("in-" + k);
+        if (inp) inp.value = el.innerText;
+      }
+    });
     setTimeout(scaleFrame, 250);
   }
 
@@ -421,6 +431,7 @@
       photo: null,
       msgEdited: false
     });
+    Object.keys(state.layout).forEach(k => delete state.layout[k]);
     ["title", "prefix", "name", "dobLbl", "dob", "dodLbl", "dod", "msg1", "msg2", "om", "family"].forEach(k => {
       document.getElementById("in-" + k).value = state[k];
     });

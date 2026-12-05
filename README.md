@@ -36,6 +36,19 @@ All five share the same layered gold borders, corner filigree and a faint Sarasw
 
 Each certificate includes a school logo placeholder, institution name and address, `प्रशंसा पत्र` title, recipient line with `श्री / सुश्री`, a long detailed citation, wishes, letter number, the B.S. date in the **top-left corner**, three signature blocks, layered ornate gold borders with corner filigree, and a soft low-opacity **Saraswati watermark** — with no school seal.
 
+## Canva-style text editing
+
+Both editors let you work directly on the card:
+
+- **Tap / click any text** to select it — a gold box and floating toolbar appear.
+- **Drag** the text to move it anywhere on the page.
+- **Drag a corner handle** (or the toolbar **− / +**) to resize the text.
+- **Double-click** (or press **✎**) to retype in place; a single tap does this on touch screens.
+- Pick a **font**, **bold / italic**, **alignment** and **colour** from the toolbar; **↺** resets that text block.
+- Move, resize and retype changes are saved into the exported **PNG and PDF** exactly as shown.
+
+Tip: on phones the preview moves to the top of the page, and the toolbar stays in a single swipeable row at the bottom of the card.
+
 ## Files
 - `nepali-*.png` — high-res image (1500×2121, A4 proportion)
 - `nepali-*.pdf` — vector PDF, same size
@@ -48,6 +61,7 @@ Each certificate includes a school logo placeholder, institution name and addres
 - `saraswati.webp` — soft-edged Saraswati watermark used behind the certificates (public-domain Raja Ravi Varma painting)
 - `make-saraswati.js` — regenerates the feathered watermark from `saraswati.jpg`
 - `render.ps1` — re-renders card PNG + PDF after editing
+- `canvas-edit.js` — shared Canva-style move/resize/type toolbar used by both editors
 - `render-certificates.ps1` — re-renders certificate PNG + PDF after editing
 - `certificates.html` — certificate gallery
 - `certificate-editor.html` — certificate editor
