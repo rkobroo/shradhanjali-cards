@@ -109,6 +109,8 @@
   .btn-row .full { grid-column: 1 / -1; }
 
   .stage-wrap { display: flex; flex-direction: column; align-items: center; }
+  .export-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: min(880px, 100%); margin-top: 14px; }
+  .export-bar .btn { flex: 1 1 160px; }
   .stage {
     position: relative; width: min(880px, 100%); aspect-ratio: 2100 / 1485;
     border-radius: 12px; overflow: hidden; background: #0c0e12;
@@ -223,18 +225,16 @@
       <p class="note">PNG with transparent background works best. You can also click the logo circle on the certificate.</p>
     </div>
 
-    <div class="group">
-      <div class="btn-row">
-        <button class="btn primary full" id="downloadPng" type="button">Download PNG (HD)</button>
-        <button class="btn primary full" id="downloadPdf" type="button">Download PDF</button>
-        <button class="btn full" id="reset" type="button">Reset text</button>
-      </div>
-    </div>
   </aside>
 
   <section class="stage-wrap">
     <div class="stage" id="stage">
       <iframe id="frame" src="prashansa-1-gurans.html" title="Certificate preview"></iframe>
+    </div>
+    <div class="export-bar">
+      <button class="btn primary" id="downloadPng" type="button">⬇ Download PNG (HD)</button>
+      <button class="btn primary" id="downloadPdf" type="button">⬇ Download PDF</button>
+      <button class="btn" id="reset" type="button">↺ Reset text</button>
     </div>
     <p class="hint">Tap text to select · drag to move · corner handles to resize · double-click&nbsp;/&nbsp;✎ to type.</p>
     <span class="badge">Export: A4 landscape (297 × 210 mm) · PNG &amp; PDF</span>
