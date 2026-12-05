@@ -10,8 +10,8 @@ function rgba(hex, a) {
 
 /* ------------------------------------------------------------------ *
  *  Five Nepali "प्रशंसा पत्र" (certificate of appreciation) designs.
- *  2100 × 1500 landscape. Ornate gold frame, Saraswati watermark,
- *  long citation, date top-left, three signatures, no seal.
+ *  2100 × 1485 design canvas = exact A4 landscape ratio. Ornate gold frame,
+ *  Saraswati watermark, long citation, date top-left, three signatures, no seal.
  * ------------------------------------------------------------------ */
 const themes = [
   {
@@ -168,8 +168,8 @@ function frameArt(t) {
       </linearGradient>
       ${filigreeGroup("cornerArt")}
     </defs>`;
-  const beadRect = `<rect x="52" y="52" width="1996" height="1396" fill="none" stroke="url(#goldFill)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26"/>`;
-  const diamondRect = `<rect x="99" y="99" width="1902" height="1302" fill="none" stroke="url(#goldStroke)" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.8"/>`;
+  const beadRect = `<rect x="52" y="52" width="1996" height="1381" fill="none" stroke="url(#goldFill)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 26"/>`;
+  const diamondRect = `<rect x="99" y="99" width="1902" height="1287" fill="none" stroke="url(#goldStroke)" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.8"/>`;
   const medallion = (x, y, r) => `
     <g transform="translate(${x} ${y})">
       <path d="M0 ${-r} L${r * 0.3} ${-r * 0.3} L${r} 0 L${r * 0.3} ${r * 0.3} L0 ${r} L${-r * 0.3} ${r * 0.3} L${-r} 0 L${-r * 0.3} ${-r * 0.3} Z" fill="url(#goldFill)" stroke="#7a5512" stroke-width="1.2"/>
@@ -177,20 +177,20 @@ function frameArt(t) {
       <circle r="${r * 0.17}" fill="#fff6d5"/>
       <path d="M${-r * 1.5} 0 H${-r * 1.05} M${r * 1.05} 0 H${r * 1.5} M0 ${-r * 1.5} V${-r * 1.05} M0 ${r * 1.05} V${r * 1.5}" stroke="url(#goldStroke)" stroke-width="2.2" stroke-linecap="round"/>
     </g>`;
-  const medallions = medallion(1050, 74, 17) + medallion(1050, 1426, 17) + medallion(74, 750, 17) + medallion(2026, 750, 17);
+  const medallions = medallion(1050, 74, 17) + medallion(1050, 1411, 17) + medallion(74, 742, 17) + medallion(2026, 742, 17);
   const corners = [
     `<use href="#cornerArt"/>`,
     `<use href="#cornerArt" transform="translate(2100,0) scale(-1,1)"/>`,
-    `<use href="#cornerArt" transform="translate(0,1500) scale(1,-1)"/>`,
-    `<use href="#cornerArt" transform="translate(2100,1500) scale(-1,-1)"/>`
+    `<use href="#cornerArt" transform="translate(0,1485) scale(1,-1)"/>`,
+    `<use href="#cornerArt" transform="translate(2100,1485) scale(-1,-1)"/>`
   ].join("");
-  return `<svg class="frame-art" data-themed viewBox="0 0 2100 1500" preserveAspectRatio="none" style="--c1:${t.accent};--c2:${t.accent2}">
+  return `<svg class="frame-art" data-themed viewBox="0 0 2100 1485" preserveAspectRatio="none" style="--c1:${t.accent};--c2:${t.accent2}">
     ${gold}
-    <rect x="8" y="8" width="2084" height="1484" fill="none" stroke="#6f4c10" stroke-width="2"/>
-    <rect x="23" y="23" width="2054" height="1454" fill="none" stroke="url(#goldStroke)" stroke-width="26"/>
-    <rect x="39" y="39" width="2022" height="1422" fill="none" stroke="#6f4c10" stroke-width="1.6" opacity="0.7"/>
-    <rect x="67" y="67" width="1966" height="1366" fill="none" stroke="url(#goldStroke)" stroke-width="2.6"/>
-    <rect x="79" y="79" width="1942" height="1342" fill="none" stroke="var(--c1)" stroke-width="1.3" opacity="0.45"/>
+    <rect x="8" y="8" width="2084" height="1469" fill="none" stroke="#6f4c10" stroke-width="2"/>
+    <rect x="23" y="23" width="2054" height="1439" fill="none" stroke="url(#goldStroke)" stroke-width="26"/>
+    <rect x="39" y="39" width="2022" height="1407" fill="none" stroke="#6f4c10" stroke-width="1.6" opacity="0.7"/>
+    <rect x="67" y="67" width="1966" height="1351" fill="none" stroke="url(#goldStroke)" stroke-width="2.6"/>
+    <rect x="79" y="79" width="1942" height="1327" fill="none" stroke="var(--c1)" stroke-width="1.3" opacity="0.45"/>
     ${beadRect}
     ${diamondRect}
     ${corners}
@@ -212,12 +212,12 @@ function certificate(t, idx) {
 <meta charset="utf-8">
 <title>${t.name}</title>
 <style>
-@page { size: 2100px 1500px; margin: 0; }
+@page { size: A4 landscape; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { width: 2100px; height: 1500px; overflow: hidden; }
+body { width: 2100px; height: 1485px; overflow: hidden; }
 .cert {
-  position: relative; width: 2100px; height: 1500px; overflow: hidden;
+  position: relative; width: 2100px; height: 1485px; overflow: hidden;
   background: ${bgCSS(t)};
   font-family: ${t.bodyFont};
   color: var(--ink);
@@ -226,9 +226,14 @@ body { width: 2100px; height: 1500px; overflow: hidden; }
 }
 .texture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.03; mix-blend-mode: multiply; pointer-events: none; z-index: 3; }
 @media print { .texture { display: none !important; } }
+/* The 2100 x 1485 canvas is exactly A4 landscape: scale it onto a 297 x 210 mm page. */
+@media print {
+  html, body { width: 297mm; height: 210mm; overflow: hidden; }
+  .cert { zoom: 0.5344; }
+}
 
 .saraswati {
-  position: absolute; left: 600px; top: 150px; width: 900px; height: 1200px;
+  position: absolute; left: 600px; top: 142px; width: 900px; height: 1200px;
   z-index: 1; pointer-events: none;
 }
 .frame-art {

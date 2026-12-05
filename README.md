@@ -22,7 +22,7 @@ All cards are **1500 × 2100 px** (portrait, 5:7), print-ready.
 
 ## प्रशंसा पत्र — certificates of appreciation
 
-Five more original templates, **2100 × 1500 px** (landscape), for schools, clubs and organisations.
+Five more original templates, **A4 landscape (297 × 210 mm)**, for schools, clubs and organisations.
 
 | # | Design | Look |
 |---|--------|------|
@@ -40,8 +40,8 @@ Each certificate includes a school logo placeholder, institution name and addres
 - `nepali-*.png` — high-res image (1500×2100)
 - `nepali-*.pdf` — vector PDF, same size
 - `nepali-*.html` — editable source
-- `prashansa-*.png` — certificate image (2100×1500)
-- `prashansa-*.pdf` — certificate PDF (landscape)
+- `prashansa-*.png` — certificate image (2100×1485, A4 proportion)
+- `prashansa-*.pdf` — true A4 landscape PDF (297 × 210 mm), one page
 - `prashansa-*.html` — editable certificate source
 - `generate.js` — rebuilds the 5 card HTML files
 - `generate-certificates.js` — rebuilds the 5 certificate HTML files
@@ -86,7 +86,7 @@ Open https://rkobroo.github.io/shradhanjali-cards/certificate-editor.html (or ru
 - **upload a school logo** (PNG with transparency works best) or click the logo circle; remove it with one button
 - change **heading**, **body**, **frame/accent** and **gold/detail** colours live
 - adjust the **heading size** (90–115%) and **main text size** (90–120%) with live sliders
-- download a **2100 × 1500 px PNG** or a landscape **PDF**
+- download an A4-proportion **PNG** or a true **A4 landscape PDF**
 
 Exports are rendered with the browser's own layout engine, so Devanagari conjuncts and matras stay intact.
 

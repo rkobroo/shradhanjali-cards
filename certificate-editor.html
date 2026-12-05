@@ -109,11 +109,11 @@
 
   .stage-wrap { display: flex; flex-direction: column; align-items: center; }
   .stage {
-    position: relative; width: min(880px, 100%); aspect-ratio: 2100 / 1500;
+    position: relative; width: min(880px, 100%); aspect-ratio: 2100 / 1485;
     border-radius: 12px; overflow: hidden; background: #0c0e12;
     box-shadow: 0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(232,200,115,.15);
   }
-  .stage iframe { position: absolute; top: 0; left: 0; width: 2100px; height: 1500px; border: 0; transform-origin: top left; }
+  .stage iframe { position: absolute; top: 0; left: 0; width: 2100px; height: 1485px; border: 0; transform-origin: top left; }
   .hint { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
   .hint b { color: var(--gold2); font-weight: 600; }
   .badge { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
@@ -236,7 +236,7 @@
       <iframe id="frame" src="prashansa-1-gurans.html" title="Certificate preview"></iframe>
     </div>
     <p class="hint">Tip: <b>click any text on the certificate</b> to edit it directly.</p>
-    <span class="badge">Export: 2100 × 1500 px · PNG &amp; PDF</span>
+    <span class="badge">Export: A4 landscape (297 × 210 mm) · PNG &amp; PDF</span>
   </section>
 </main>
 
@@ -588,10 +588,11 @@
     const ser = new XMLSerializer();
     const styles = [...doc.querySelectorAll("style")].map(s => ser.serializeToString(s)).join("\n");
     const wrapper = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
-    wrapper.setAttribute("style", "width:2100px;height:1500px;overflow:hidden");
+    wrapper.setAttribute("style", "width:2100px;height:1485px;overflow:hidden");
     wrapper.appendChild(clone);
     const html = ser.serializeToString(wrapper);
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1500"><foreignObject x="0" y="0" width="2100" height="1500">${styles}${html}</foreignObject></svg>`;
+    // Rasterise at 3508 x 2480 = A4 landscape at 300 DPI.
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="3508" height="2480" viewBox="0 0 2100 1485"><foreignObject x="0" y="0" width="2100" height="1485">${styles}${html}</foreignObject></svg>`;
   }
 
   async function renderCanvas() {
@@ -600,9 +601,9 @@
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     await img.decode();
     const canvas = document.createElement("canvas");
-    canvas.width = 2100;
-    canvas.height = 1500;
-    canvas.getContext("2d").drawImage(img, 0, 0);
+    canvas.width = 3508;
+    canvas.height = 2480;
+    canvas.getContext("2d").drawImage(img, 0, 0, 3508, 2480);
     return canvas;
   }
 
@@ -629,8 +630,8 @@
     withButton(this, "Rendering…", async () => {
       const canvas = await renderCanvas();
       const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [2100, 1500], hotfixes: ["px_scaling"] });
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 2100, 1500);
+      const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 297, 210);
       const blob = pdf.output("blob");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
